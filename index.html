@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>씨네봄 | 평론가가 먼저 보는 독립 영화·시리즈 플랫폼</title>
-<meta name="description" content="씨네봄은 신인 감독의 독립 영화와 시리즈를 평론가가 먼저 보고 소개하는 상영 플랫폼입니다. 회사 소개, 감독·평론가 지원, 판권 문의가 가능한 작품을 한곳에서 볼 수 있습니다.">
+<meta name="description" content="씨네봄은 신인 감독의 독립 영화와 시리즈를 평론가가 먼저 보고 소개하는 상영 플랫폼입니다. 회사 소개, 상영관과 평론 제도, 감독·평론가 지원, 판권 문의가 가능한 작품을 한곳에서 볼 수 있습니다.">
 <link rel="canonical" href="https://seojihan.github.io/cinebom-recruit/">
+<link rel="alternate" hreflang="ko" href="https://seojihan.github.io/cinebom-recruit/">
+<link rel="alternate" hreflang="en" href="https://seojihan.github.io/cinebom-recruit/?lang=en">
+<link rel="alternate" hreflang="ja" href="https://seojihan.github.io/cinebom-recruit/?lang=ja">
+<link rel="alternate" hreflang="zh-Hant" href="https://seojihan.github.io/cinebom-recruit/?lang=zh">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="씨네봄">
 <meta property="og:locale" content="ko_KR">
@@ -22,308 +26,36 @@
 <link rel="icon" href="assets/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>
-/* VOICE   occasion: a young cinema company's front door, calm and sure of itself
-   IDEA    the lobby of a small cinema, same as the recruit site: marquee bulbs, curtain stage, ticket stubs, a programme of titles
-   PICTURE the curtain stage first; then the route a work travels (discover, critics, festivals, rights, our screen)
-   COLOUR  night #06060a, white ink, the brand violet-pink gradient, warm bulb #ffe6b0 as the accent
-   TYPE    Pretendard 900 for titles, Pretendard for text (the recruit site's face)
-   LAYOUT  full-bleed stage with the title low-left; 1180px bands below; under 760px the route turns vertical and everything stacks */
-:root{color-scheme:dark;--bg:#06060a;--bg2:#0b0b12;--sf:#10101a;--rs:#171723;--line:rgba(255,255,255,.1);--fg:#f4f4f8;--mu:#b9b9c6;--dim:#8a8a9b;--vi:#8a6bff;--pk:#ff72b0;--warm:#ffe6b0;--brand:linear-gradient(135deg,#6f4bff 0%,#a15cff 55%,#ff72b0 100%);--sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-*{box-sizing:border-box;min-width:0}
-html{background:var(--bg);scroll-padding-top:110px}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--sans);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;-webkit-font-smoothing:antialiased}
-body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-body:not(.en) .e{display:none}
-body.en .k{display:none}
-a{color:inherit}
-img{max-width:100%;display:block}
-[hidden]{display:none!important}
-.wrap{max-width:1180px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-weight:900;letter-spacing:-.05em;line-height:1.12;margin:0;text-wrap:balance}
-.grad{background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
-:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
-
-.top{position:fixed;inset:0 0 auto 0;z-index:50;background:linear-gradient(180deg,rgba(6,6,10,.85),rgba(6,6,10,0));border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
-.top.solid{background:rgba(6,6,10,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom-color:var(--line)}
-.bar{display:flex;align-items:center;gap:26px;min-height:68px}
-.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font-weight:900;font-size:20px;letter-spacing:-.04em}
-.brand img{width:34px;height:34px}
-.nav{display:flex;gap:24px}
-.nav a{font-size:15px;font-weight:600;color:var(--mu);text-decoration:none;padding:12px 0;white-space:nowrap}
-.nav a:hover,.nav a[aria-current]{color:#fff}
-.nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--warm)}
-.tools{display:flex;align-items:center;gap:12px}
-.lang{display:flex;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:3px}
-.lang button{font:800 13px/1 var(--sans);color:var(--dim);background:none;border:0;border-radius:999px;padding:0 12px;min-height:36px;cursor:pointer}
-.lang button[aria-pressed=true]{background:rgba(255,255,255,.14);color:#fff}
-.pill{color:#fff;background:var(--brand);padding:11px 18px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
-.marquee{position:absolute;left:0;right:0;bottom:-7px;height:14px;pointer-events:none;opacity:.9;background:radial-gradient(circle,#fff1c9 0 2.2px,rgba(255,213,120,.55) 3px,transparent 6.5px) 0 50%/30px 14px repeat-x;animation:bulbs 3.2s ease-in-out infinite alternate}
-@keyframes bulbs{from{opacity:.55}to{opacity:1}}
-
-.stage{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:#000}
-.stage-bg{position:absolute;inset:-4%;z-index:-4;background:url(assets/hero.jpg) center 30%/cover no-repeat;animation:drift 40s ease-in-out infinite alternate}
-@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.14) translate3d(-1.2%,-1.2%,0)}}
-.stage::before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(130% 100% at 55% 38%,rgba(6,6,10,0) 0%,rgba(6,6,10,.5) 62%,#06060a 100%),linear-gradient(90deg,rgba(6,6,10,.88) 0%,rgba(6,6,10,.35) 55%,rgba(6,6,10,.5) 100%)}
-.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;z-index:-2;background:linear-gradient(180deg,rgba(6,6,10,0),var(--bg))}
-.beam{position:absolute;z-index:-2;left:50%;top:-6%;width:120%;height:108%;transform:translateX(-50%);pointer-events:none;mix-blend-mode:screen;filter:blur(46px);background:linear-gradient(180deg,rgba(255,236,190,.34),rgba(255,236,190,.06) 70%,rgba(255,236,190,0));clip-path:polygon(46% 0,54% 0,86% 100%,14% 100%);opacity:.4}
-.dust{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.dust i{position:absolute;border-radius:50%;background:#fff3d6;opacity:0;animation:float linear infinite}
-@keyframes float{0%{transform:translate3d(0,20px,0);opacity:0}15%{opacity:var(--o,.5)}85%{opacity:var(--o,.5)}100%{transform:translate3d(var(--dx,30px),-140px,0);opacity:0}}
-.curtain{position:absolute;top:0;bottom:0;width:52vw;z-index:3;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(0,0,0,.34) 0 3px,rgba(255,255,255,.05) 3px 5px,rgba(0,0,0,0) 5px 44px),linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.5) 85%),linear-gradient(90deg,#2c0f3c,#4a1655 45%,#2a0e38);box-shadow:0 0 80px rgba(0,0,0,.8)}
-.curtain.l{left:0;transform:translateX(-82%);animation:open-l 1.8s cubic-bezier(.6,0,.2,1) .2s backwards;border-right:2px solid rgba(255,214,128,.35)}
-.curtain.r{right:0;transform:translateX(82%);animation:open-r 1.8s cubic-bezier(.6,0,.2,1) .2s backwards;border-left:2px solid rgba(255,214,128,.35)}
-@keyframes open-l{from{transform:translateX(0)}to{transform:translateX(-82%)}}
-@keyframes open-r{from{transform:translateX(0)}to{transform:translateX(82%)}}
-.stage-in{position:relative;z-index:4;padding-top:150px;padding-bottom:clamp(64px,9vw,110px);animation:rise 1s ease-out .5s backwards}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.now{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:800;color:var(--warm);margin:0 0 20px}
-.now i{width:9px;height:9px;border-radius:50%;background:#ff5b7a;box-shadow:0 0 14px 3px rgba(255,91,122,.8);animation:rec 1.6s ease-in-out infinite}
-@keyframes rec{50%{opacity:.35}}
-.stage h1{font-size:clamp(34px,5.4vw,72px);line-height:1.1;letter-spacing:-.06em;max-width:1100px;text-shadow:0 8px 60px rgba(0,0,0,.7)}
-.stage-lead{margin:22px 0 0;max-width:660px;color:rgba(255,255,255,.84);font-size:clamp(16px,1.6vw,19px);line-height:1.7}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #fff;background:#fff;color:#08080c;font:800 16px/1 var(--sans);letter-spacing:-.02em;padding:0 28px;min-height:54px;border-radius:999px;text-decoration:none;cursor:pointer;transition:transform .15s,filter .15s,background .15s}
-.btn:hover{transform:translateY(-2px);filter:brightness(.94)}
-.btn.line{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.28)}
-.btn.line:hover{background:rgba(255,255,255,.2);filter:none}
-.btn.brand{background:var(--brand);border-color:transparent;color:#fff}
-.btn.brand:hover{filter:brightness(1.12)}
-.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:34px 0 0;font-size:15px;color:var(--mu)}
-.meta b{color:#fff;font-weight:800;margin-right:8px}
-
-.block{padding:clamp(64px,9vw,112px) 0}
-.alt{background:var(--bg2);border-block:1px solid var(--line)}
-.kicker{display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:800;color:var(--warm);margin:0 0 16px}
-.kicker::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--warm))}
-.block h2{font-size:clamp(30px,4.2vw,50px)}
-.lead{color:var(--mu);font-size:17px;max-width:720px;margin:18px 0 0}
-
-.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:56px}
-.st{position:relative;padding:0 12px;text-align:center}
-.st:not(:last-child)::after{content:"";position:absolute;top:31px;left:50%;width:100%;height:3px;background:var(--brand);opacity:.85;z-index:0}
-.dot{position:relative;z-index:1;width:64px;height:64px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:var(--sf);border:2px solid rgba(161,92,255,.8);box-shadow:0 0 0 7px var(--bg),0 0 34px rgba(161,92,255,.45)}
-.st:last-child .dot{background:var(--brand);border-color:transparent;box-shadow:0 0 0 7px var(--bg),0 0 44px rgba(255,114,176,.6)}
-.dot svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.st h3{font-size:20px;margin:20px 0 8px}
-.st p{margin:0 auto;color:var(--mu);font-size:15px;line-height:1.6;max-width:220px}
-.tag{display:inline-block;margin:0 0 8px;font-size:13px;font-weight:800;color:#2a1d00;background:var(--warm);border-radius:6px;padding:2px 8px}
-.tag.ghost{visibility:hidden}
-.by{grid-column:2/6;margin:26px 12.5% 0;height:30px;border:2px dashed rgba(255,230,176,.5);border-top:0;border-radius:0 0 18px 18px;position:relative}
-.by span{position:absolute;left:50%;top:100%;transform:translate(-50%,-50%);background:var(--bg);padding:0 14px;color:var(--warm);font-weight:700;font-size:15px;white-space:nowrap}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:84px}
-.panel{background:var(--sf);border:1px solid var(--line);border-radius:22px;padding:30px}
-.panel .sub{color:var(--warm);font-weight:800;font-size:14px;margin:0 0 8px}
-.panel h3{font-size:26px}
-.panel>p{color:var(--fg);margin:10px 0 0}
-.panel ul{margin:14px 0 0;padding-left:20px;color:var(--mu)}
-.panel li{margin:7px 0}
-
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:48px}
-.facts div{border-top:1px solid rgba(255,255,255,.22);padding-top:20px}
-.facts h3{font-size:21px;margin-bottom:10px}
-.facts p{margin:0;color:var(--mu);font-size:15.5px}
-
-.tickets{--sec:var(--bg2);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:46px}
-.ticket{position:relative;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#1b1628,#121019);border:1px solid rgba(255,230,176,.2);border-radius:18px;padding:26px 24px 20px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
-a.ticket:hover{transform:translateY(-3px);border-color:rgba(255,230,176,.45)}
-.ticket .who{font-size:14px;font-weight:700;color:var(--warm);margin:0}
-.ticket h3{font-size:24px;margin:8px 0 10px}
-.ticket p{margin:0;color:var(--mu);font-size:15.5px}
-.ticket .url{margin-top:14px;font-size:14px;color:var(--dim)}
-.stub{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:18px;border-top:2px dashed rgba(255,230,176,.28)}
-.ticket .stub{margin-top:22px}
-.stub::before,.stub::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--sec)}
-.stub::before{left:-37px}
-.stub::after{right:-37px}
-.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--mu);white-space:nowrap}
-.badge.live i{width:8px;height:8px;border-radius:50%;background:#ff5b7a;box-shadow:0 0 10px 2px rgba(255,91,122,.7)}
-.badge.live{color:#fff}
-.badge.soon{color:var(--warm)}
-.badge.here{background:var(--brand);color:#fff}
-.go{font-weight:800;font-size:15px;white-space:nowrap}
-.go.off{color:var(--dim)}
-
-.who4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:46px}
-.who4>div{display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:24px}
-.who4 h3{font-size:20px;margin-bottom:10px}
-.who4 p{margin:0 0 18px;color:var(--mu);font-size:15.5px}
-.who4 a{margin-top:auto;font-weight:800;color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.who4 a:hover{color:var(--warm)}
-.closing{background:radial-gradient(60% 120% at 20% 0%,rgba(111,75,255,.28),transparent 70%),radial-gradient(50% 100% at 90% 100%,rgba(255,114,176,.18),transparent 70%),var(--bg)}
-.closing .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px}
-.closing p{color:var(--mu);margin:12px 0 0;font-size:17px}
-.closing .cta{margin-top:0}
-
-.page-head{padding:150px 0 0}
-.page-head h1{font-size:clamp(34px,5vw,60px)}
-.notice{display:flex;gap:12px;align-items:flex-start;max-width:860px;border:1px dashed rgba(255,230,176,.45);background:rgba(255,230,176,.06);border-radius:14px;padding:14px 18px;color:var(--warm);font-size:15px;margin-top:28px}
-.notice b{white-space:nowrap}
-.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:34px 0 0}
-.fg{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.fg>span{font-size:14px;color:var(--dim);font-weight:700;margin-right:4px}
-.chip{font:700 14px/1 var(--sans);color:var(--mu);background:var(--sf);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer}
-.chip:hover{color:#fff}
-.chip[aria-pressed=true]{background:#fff;color:#08080c;border-color:#fff}
-.chip .n{opacity:.55;margin-left:6px;font-variant-numeric:tabular-nums}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 18px;margin-top:28px}
-.work{display:flex;flex-direction:column;gap:3px;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
-.poster{position:relative;display:block;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:var(--rs);box-shadow:0 22px 40px -22px rgba(0,0,0,.9);transition:transform .2s;margin-bottom:10px}
-.work:hover .poster{transform:translateY(-4px)}
-.poster img{width:100%;height:100%;object-fit:cover}
-.poster::after{content:"";position:absolute;inset:55% 0 0 0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.75))}
-.ex{position:absolute;top:10px;left:10px;z-index:1;background:rgba(0,0,0,.68);color:var(--warm);font-size:13px;font-weight:800;padding:3px 8px;border-radius:6px}
-.sb{position:absolute;left:10px;bottom:10px;z-index:1;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.s-open{background:var(--brand);color:#fff}
-.s-talks{background:var(--warm);color:#2a1d00}
-.s-festival{background:rgba(10,10,16,.8);color:#fff;box-shadow:inset 0 0 0 1.5px var(--vi)}
-.s-done{background:rgba(255,255,255,.85);color:#111}
-.wt{font-weight:800;font-size:18px;letter-spacing:-.03em;line-height:1.3}
-.ws{color:var(--dim);font-size:14px}
-.wm{color:var(--mu);font-size:14px}
-.rts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.rts span{font-size:13px;color:var(--mu);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
-.empty{color:var(--mu);padding:40px 0}
-.buy{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
-.buy li{counter-increment:s;background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:22px}
-.buy li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);color:var(--warm);font-weight:900;margin-bottom:14px}
-.buy b{display:block;font-size:18px;letter-spacing:-.03em;margin-bottom:6px}
-.buy span{color:var(--mu);font-size:15px}
-.buy+.cta{margin-top:30px}
-
-dialog{border:1px solid var(--line);background:var(--sf);color:var(--fg);border-radius:22px;padding:0;width:min(920px,calc(100% - 28px));max-height:calc(100svh - 32px)}
-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
-.dlg{position:relative;display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;padding:30px}
-.x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.5);color:#fff;font-size:22px;line-height:1;cursor:pointer}
-.dp .poster{margin:0}
-.dtags{display:flex;flex-wrap:wrap;gap:8px;margin:0 50px 12px 0}
-.dtags .sb{position:static}
-.ln{font-size:13px;font-weight:700;color:var(--mu);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.dlg h2{font-size:clamp(26px,3.4vw,36px)}
-.dsub{color:var(--dim);margin:4px 0 0}
-.dmeta{color:var(--mu);margin:10px 0 0;font-size:15px}
-.dlog{margin:16px 0 0;font-size:16.5px}
-.dlg h3{font-size:16px;letter-spacing:-.02em;margin:24px 0 8px;color:var(--warm)}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--dim);font-weight:700;font-size:13px}
-td:last-child,th:last-child{white-space:nowrap;padding-right:0}
-.r-ok{color:#fff;font-weight:700}
-.r-talk{color:var(--warm);font-weight:700}
-.r-sold{color:var(--dim)}
-.mat{list-style:none;margin:0;padding:0}
-.mat li{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
-.mat li b{font-weight:700}
-.mat li span{color:var(--mu)}
-.dlg .cta{margin-top:24px}
-
-.cgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:40px}
-.f{display:grid;gap:8px;margin-bottom:20px;border:0;padding:0}
-.f>label,.f legend{font-weight:700;font-size:15px;padding:0;margin-bottom:8px}
-.f legend{margin-bottom:10px}
-.req{color:var(--pk);margin-left:2px}
-input,select,textarea{font:16px/1.4 var(--sans);color:#fff;background:var(--bg2);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px;min-height:50px;width:100%}
-input:focus,select:focus,textarea:focus{border-color:var(--vi);outline:none;box-shadow:0 0 0 3px rgba(138,107,255,.3)}
-textarea{min-height:160px;resize:vertical}
-.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
-.types{display:flex;flex-wrap:wrap;gap:8px}
-.rc{position:relative}
-.rc input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
-.rc span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:var(--mu);font-weight:700;font-size:15px;cursor:pointer}
-.rc input:checked+span{background:#fff;color:#08080c;border-color:#fff}
-.rc input:focus-visible+span{outline:2px solid var(--warm);outline-offset:3px}
-.hint{color:var(--dim);font-size:14px;margin:4px 0 0}
-.err{color:#ff9db8;font-size:15px;margin:0 0 14px;font-weight:700}
-.out{margin-top:24px;border:1px solid rgba(255,230,176,.3);border-radius:18px;background:var(--bg2);padding:22px}
-.out h3{font-size:19px}
-.out pre{white-space:pre-wrap;font:15px/1.6 var(--sans);color:var(--mu);margin:12px 0 16px;max-height:320px;overflow:auto}
-.out .cta{margin-top:0}
-.out .hint{margin-top:14px}
-.card{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:26px}
-.card h3{font-size:20px;margin-bottom:6px}
-.card dl{margin:0}
-.card dt{color:var(--dim);font-size:14px;font-weight:700;margin-top:16px}
-.card dd{margin:4px 0 0}
-.card dd a{color:#fff}
-
-footer{border-top:1px solid var(--line);padding:46px 0 70px;font-size:14px;color:var(--dim)}
-footer .credits{display:block;font-size:12px;font-weight:800;letter-spacing:.3em;color:var(--warm);margin-bottom:14px}
-footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
-footer a{color:var(--mu)}
-footer .brand{font-size:17px;margin:0;color:#fff}
-footer .brand img{width:26px;height:26px}
-
-@media (max-width:1100px){
-.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media (max-width:1000px){
-.who4,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-.buy{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:900px){
-.bar{flex-wrap:wrap;gap:4px 14px;padding-top:10px}
-.nav{order:3;width:calc(100% + 44px);overflow-x:auto;gap:22px;scrollbar-width:none;margin:0 -22px;padding:0 22px}
-.nav::-webkit-scrollbar{display:none}
-.stage-in,.page-head{padding-top:170px}
-.tickets{grid-template-columns:minmax(0,1fr)}
-.cgrid{grid-template-columns:minmax(0,1fr)}
-.dlg{grid-template-columns:180px minmax(0,1fr);gap:22px;padding:24px}
-}
-@media (max-width:760px){
-.flow{grid-template-columns:minmax(0,1fr);gap:0;margin-top:40px}
-.st{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:18px;text-align:left;padding:0 0 30px}
-.st .dot{grid-row:1/4;margin:0}
-.st h3{margin:2px 0 6px}
-.st p{margin:0;max-width:none}
-.st .tag{justify-self:start;grid-column:2}
-.tag.ghost{display:none}
-.st:not(:last-child)::after{top:64px;left:31px;width:3px;height:calc(100% - 64px)}
-.by{grid-column:auto;margin:6px 0 0;height:auto;border:2px dashed rgba(255,230,176,.5);border-radius:14px;padding:12px 16px}
-.by span{position:static;transform:none;background:none;padding:0;white-space:normal;display:block}
-.two{grid-template-columns:minmax(0,1fr);margin-top:48px}
-}
-@media (max-width:600px){
-.pill{display:none}
-.who4,.facts,.buy,.row2{grid-template-columns:minmax(0,1fr)}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
-.wt{font-size:16px}
-.dlg{grid-template-columns:minmax(0,1fr);padding:22px 18px}
-.dp{max-width:170px}
-.panel{padding:24px 20px}
-.btn{width:100%}
-.closing .cta,.cta{width:100%}
-.mat li{grid-template-columns:minmax(0,1fr);gap:2px}
-}
-@media (prefers-reduced-motion:reduce){
-*,*::before,*::after{animation:none!important;transition:none!important}
-.curtain,.dust{display:none}
-}
-</style>
+<link rel="stylesheet" href="assets/site.css?v=2">
 </head>
 <body>
-<header class="top">
+<a class="skip" href="#main" data-t="ui.skip">본문으로 건너뛰기</a>
+<header class="top" id="top">
   <div class="wrap bar">
-    <a class="brand" href="#home"><img src="assets/icon.svg" alt="" width="34" height="34"><span class="k">씨네봄</span><span class="e">Cinebom</span></a>
-    <nav class="nav" aria-label="메뉴">
-      <a href="#home" data-v="home"><span class="k">회사 소개</span><span class="e">About</span></a>
-      <a href="recruit.html"><span class="k">감독·평론가 지원</span><span class="e">Join as a creator</span></a>
-      <a href="#works" data-v="works"><span class="k">작품과 판권</span><span class="e">Works &amp; rights</span></a>
-      <a href="#contact" data-v="contact"><span class="k">문의</span><span class="e">Contact</span></a>
+    <a class="brand" href="#home"><img src="assets/icon.svg" alt="" width="34" height="34"><span data-t="brand">씨네봄</span></a>
+    <nav class="nav" data-ta="ui.menu" aria-label="메뉴">
+      <a href="#home" data-v="home" data-t="nav.about">회사 소개</a>
+      <a href="recruit.html" data-t="nav.recruit">감독·평론가 지원</a>
+      <a href="#works" data-v="works" data-t="nav.works">작품과 판권</a>
+      <a href="#contact" data-v="contact" data-t="nav.contact">문의</a>
     </nav>
     <div class="tools">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="ko" aria-pressed="true">KO</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <div class="lang" role="group" data-ta="ui.lang" aria-label="언어">
+        <button type="button" data-lang="ko" lang="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
+        <button type="button" data-lang="zh" lang="zh-Hant" aria-pressed="false">中文</button>
       </div>
-      <a class="pill" href="#contact" data-type="rights"><span class="k">판권 문의</span><span class="e">Rights inquiry</span></a>
+      <button class="pill" type="button" data-ott><i aria-hidden="true"></i><span data-t="nav.ott">씨네봄 상영관</span></button>
     </div>
   </div>
   <div class="marquee" aria-hidden="true"></div>
 </header>
 
-<main>
-<!-- 홈: 회사 소개 -->
+<main id="main" tabindex="-1">
+<noscript><p class="wrap noscript">이 사이트는 자바스크립트가 켜져 있어야 모든 기능이 작동합니다. / Please enable JavaScript to use every feature of this site.</p></noscript>
+
+<!-- ============ 홈: 회사 소개 ============ -->
 <div class="view" data-view="home">
   <section class="stage">
     <div class="stage-bg" aria-hidden="true"></div>
@@ -332,261 +64,355 @@ footer .brand img{width:26px;height:26px}
     <div class="curtain l" aria-hidden="true"></div>
     <div class="curtain r" aria-hidden="true"></div>
     <div class="wrap stage-in">
-      <p class="now"><i></i><span class="k">첫 상영 준비 중</span><span class="e">Preparing our first season</span></p>
-      <h1 class="k">씨네봄은 <span class="grad">평론가가 먼저 보는</span><br>독립 영화·시리즈 플랫폼입니다</h1>
-      <h1 class="e">Cinebom is where <span class="grad">critics watch first</span>,<br>for independent films and series</h1>
-      <p class="stage-lead"><span class="k">다른 OTT에서 찾기 어려운 신인 감독의 영화와 시리즈를 평론가가 먼저 보고 관객에게 소개합니다. 씨네봄이 발견한 작품은 상영관에서 바로 관객을 만나거나, 영화제와 판권 시장을 먼저 거치며 가치를 키웁니다.</span><span class="e">We introduce films and series by new directors that other streamers miss, with critics watching first. The works we discover either meet audiences on Cinebom right away, or travel to festivals and rights markets first to grow their value.</span></p>
+      <p class="now"><i></i><span data-t="hero.now">첫 상영 준비 중</span></p>
+      <h1 data-t="hero.title">씨네봄은 <span class="grad">평론가가 먼저 보는</span><br>독립 영화·시리즈 플랫폼입니다</h1>
+      <p class="stage-lead" data-t="hero.lead">다른 OTT에서 찾기 어려운 신인 감독의 영화와 시리즈를 평론가가 먼저 보고 관객에게 소개합니다.</p>
       <div class="cta">
-        <a class="btn brand" href="#flow"><span class="k">씨네봄 알아보기</span><span class="e">How Cinebom works</span></a>
-        <a class="btn line" href="recruit.html"><span class="k">감독·평론가 지원</span><span class="e">Join as a creator</span></a>
+        <button class="btn brand" type="button" data-ott><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span data-t="hero.ott">씨네봄 상영관 바로가기</span></button>
+        <a class="btn line" href="recruit.html" data-t="hero.recruit">감독·평론가 지원</a>
       </div>
       <p class="meta">
-        <span><b class="k">시작</b><b class="e">Founded</b><span class="k">2026년 12월</span><span class="e">December 2026</span></span>
-        <span><b class="k">상영관</b><b class="e">Halls</b><span class="k">정식 작품관 · 도전관</span><span class="e">Main hall · Challenge hall</span></span>
-        <span><b class="k">문의</b><b class="e">Contact</b>seojihan77@gmail.com</span>
+        <span><b data-t="hero.m1k">시작</b><span data-t="hero.m1v">2026년 12월</span></span>
+        <span><b data-t="hero.m2k">상영관</b><span data-t="hero.m2v">정식 작품관 · 도전관</span></span>
+        <span><b data-t="hero.m3k">문의</b><a href="mailto:jun752883@gmail.com" data-mail-link>jun752883@gmail.com</a></span>
       </p>
     </div>
   </section>
 
+  <nav class="subnav" data-ta="ui.menu" aria-label="회사 소개 목차">
+    <div class="wrap subnav-in">
+      <a href="#about" data-t="sub.about">회사 소개</a>
+      <a href="#business" data-t="sub.business">하는 일</a>
+      <a href="#halls" data-t="sub.halls">상영관</a>
+      <a href="#people" data-t="sub.people">함께하는 사람들</a>
+      <a href="#revenue" data-t="sub.revenue">수익 구조</a>
+      <a href="#flow" data-t="sub.flow">작품이 가는 길</a>
+      <a href="#principles" data-t="sub.principles">운영 원칙</a>
+      <a href="#status" data-t="sub.status">현황과 일정</a>
+      <a href="#partners" data-t="sub.partners">협력</a>
+    </div>
+  </nav>
+
+  <!-- 01 회사 소개 -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <p class="kicker" data-t="sub.about">회사 소개</p>
+      <h2 data-t="about.title">평론과 함께 발견하는 독립 영화·시리즈 플랫폼</h2>
+      <p class="lead" data-t="about.lead">씨네봄(CINEBOM)은 독립 영화와 시리즈를 상영하는 온라인 영상 플랫폼입니다.</p>
+      <div class="mv">
+        <div class="mv-i"><p class="mv-k" data-t="about.mk">사명</p><p class="mv-t" data-t="about.mission">평론으로 검증된 영상 작품을 더 많은 관객에게 무료로 상영하고, 창작자가 작품으로 정당한 수익을 얻는 구조를 만듭니다.</p></div>
+        <div class="mv-i"><p class="mv-k" data-t="about.vk">비전</p><p class="mv-t" data-t="about.vision">국내외 독립 창작자의 작품이 평론과 함께 발견되고, 국내외 시장으로 유통되는 대표 플랫폼이 되는 것을 목표로 합니다.</p></div>
+      </div>
+      <div class="about-grid">
+        <div>
+          <h3 class="h3" data-t="about.info">회사 정보</h3>
+          <table class="info"><tbody id="info"></tbody></table>
+        </div>
+        <div>
+          <h3 class="h3" data-t="about.values">핵심 가치</h3>
+          <ol class="values" id="values"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 하는 일 -->
+  <section class="block alt" id="business">
+    <div class="wrap">
+      <p class="kicker" data-t="sub.business">하는 일</p>
+      <h2 data-t="biz.title">상영부터 평론, 창작자 지원, 판권과 협찬까지</h2>
+      <p class="lead" data-t="biz.lead">씨네봄은 작품을 상영하는 데서 그치지 않고, 평론으로 작품을 알리고, 감독이 작품으로 수익을 얻도록 돕습니다.</p>
+      <div class="biz" id="biz"></div>
+    </div>
+  </section>
+
+  <!-- 03 상영 작품 범위 -->
+  <section class="block" id="scope">
+    <div class="wrap">
+      <h2 class="h2s" data-t="scope.title">제작 방식과 장르를 가리지 않습니다</h2>
+      <p class="lead" data-t="scope.lead">독립 영화와 시리즈라면 실사, 애니메이션, AI 활용 영상을 모두 상영합니다.</p>
+      <dl class="scope" id="scopeList"></dl>
+    </div>
+  </section>
+
+  <!-- 04 상영관 -->
+  <section class="block alt" id="halls">
+    <div class="wrap">
+      <p class="kicker" data-t="sub.halls">상영관</p>
+      <h2 data-t="halls.title">도전관에서 정식 작품관까지</h2>
+      <p class="lead" data-t="halls.lead">작품은 도전관에서 출발해 평론가 심사를 거쳐 정식 작품관으로 갑니다.</p>
+      <div class="halls" id="hallsGrid"></div>
+      <p class="formula" data-t="halls.note">씨네봄 점수 = 평론 참여자 평점 80% + 끝까지 본 비율 20%.</p>
+    </div>
+  </section>
+
+  <!-- 05 함께하는 사람들 -->
+  <section class="block" id="people">
+    <div class="wrap">
+      <p class="kicker" data-t="sub.people">함께하는 사람들</p>
+      <h2 data-t="people.title">관객, 감독, 평론가, 파트너가 함께 만듭니다</h2>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th scope="col" data-t="people.h1">이용자</th><th scope="col" data-t="people.h2">하는 일</th><th scope="col" data-t="people.h3">씨네봄이 제공하는 것</th></tr></thead>
+        <tbody id="peopleBody"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- 06 수익 구조 -->
+  <section class="block alt" id="revenue">
+    <div class="wrap">
+      <p class="kicker" data-t="sub.revenue">수익 구조</p>
+      <h2 data-t="rev.title">관객은 무료로 보고, 수익은 감독과 나눕니다</h2>
+      <p class="lead" data-t="rev.lead">씨네봄은 작품을 유료로 팔지 않습니다.</p>
+      <div class="tbl"><table class="stack rev">
+        <thead><tr><th scope="col" data-t="rev.h1">수익원</th><th scope="col" data-t="rev.h2">내용</th><th scope="col" data-t="rev.h3">배분 (감독 : 씨네봄)</th></tr></thead>
+        <tbody id="revBody"></tbody>
+      </table></div>
+      <p class="note" id="revNote2"></p>
+      <p class="note" data-t="rev.note">영상 광고의 감독 몫은 정식 감독 계약에서 정합니다.</p>
+    </div>
+  </section>
+
+  <!-- 07 작품이 가는 길 -->
   <section class="block" id="flow">
     <div class="wrap">
-      <p class="kicker"><span class="k">작품이 가는 길</span><span class="e">How a work travels</span></p>
-      <h2 class="k">발견에서 상영까지, 한 곳에서</h2>
-      <h2 class="e">From discovery to screen, in one place</h2>
-      <p class="lead"><span class="k">씨네봄은 작품을 발견하고, 평론으로 가리고, 영화제와 판권 판매로 가치를 키운 뒤, 상영관에서 오래 수익을 내도록 돕습니다. 극장 다음에 VOD와 OTT를 차례로 여는 것처럼, 공개 순서를 정해 단계마다 수익을 거둡니다.</span><span class="e">We find a work, vet it through critics, grow its value through festivals and rights sales, then keep it earning on our own screen. Like a theatrical run followed by VOD and streaming, each window earns in turn.</span></p>
-
+      <p class="kicker" data-t="sub.flow">작품이 가는 길</p>
+      <h2 data-t="flow.title">발견에서 상영까지, 한 곳에서</h2>
+      <p class="lead" data-t="flow.lead">씨네봄은 작품을 발견하고, 평론으로 가리고, 영화제와 판권 판매로 가치를 키운 뒤, 상영관에서 오래 수익을 내도록 돕습니다.</p>
       <div class="flow">
         <div class="st">
-          <div class="dot"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>
+          <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>
           <span class="tag ghost" aria-hidden="true">.</span>
-          <h3><span class="k">발견</span><span class="e">Discover</span></h3>
-          <p><span class="k">도전관에 올라온 작품과 모집으로 만난 감독 가운데 함께할 작품을 찾습니다.</span><span class="e">We find works among Challenge hall uploads and directors who apply to join us.</span></p>
+          <h3 data-t="flow.s1">발견</h3>
+          <p data-t="flow.s1t">도전관에 올라온 작품과 모집으로 만난 감독 가운데 함께할 작품을 찾습니다.</p>
         </div>
         <div class="st">
-          <div class="dot"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+          <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
           <span class="tag ghost" aria-hidden="true">.</span>
-          <h3><span class="k">평론</span><span class="e">Critics</span></h3>
-          <p><span class="k">평론가가 먼저 보고 평을 남깁니다. 바로 공개할지, 판매작으로 먼저 내보낼지 감독과 정합니다.</span><span class="e">Critics watch first and write reviews. With the director, we decide whether to release it now or hold it for sales.</span></p>
+          <h3 data-t="flow.s2">평론</h3>
+          <p data-t="flow.s2t">평론가가 먼저 보고 평을 남깁니다.</p>
         </div>
         <div class="st">
-          <div class="dot"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div>
-          <span class="tag"><span class="k">판매작</span><span class="e">Unreleased</span></span>
-          <h3><span class="k">영화제</span><span class="e">Festivals</span></h3>
-          <p><span class="k">공개하지 않은 채 영화제에 먼저 출품합니다. 씨네봄이 출품 준비와 비용을 지원합니다.</span><span class="e">Unreleased works go to festivals first. We prepare submissions and cover the costs.</span></p>
+          <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div>
+          <span class="tag" data-t="flow.tag">판매작</span>
+          <h3 data-t="flow.s3">영화제</h3>
+          <p data-t="flow.s3t">공개하지 않은 채 영화제에 먼저 출품합니다.</p>
         </div>
         <div class="st">
-          <div class="dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></div>
-          <span class="tag"><span class="k">판매작</span><span class="e">Unreleased</span></span>
-          <h3><span class="k">판권 판매</span><span class="e">Rights sales</span></h3>
-          <p><span class="k">이 사이트에 작품을 올리고 해외 OTT, 배급사, 방송사에 판권을 팝니다. 수익은 감독과 나눕니다.</span><span class="e">We list works on this site and license them to streamers, distributors and broadcasters. Income is shared with the director.</span></p>
+          <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></div>
+          <span class="tag" data-t="flow.tag">판매작</span>
+          <h3 data-t="flow.s4">판권 판매</h3>
+          <p data-t="flow.s4t">이 사이트에 작품을 올리고 판권을 팝니다.</p>
         </div>
         <div class="st">
-          <div class="dot"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></div>
+          <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></div>
           <span class="tag ghost" aria-hidden="true">.</span>
-          <h3><span class="k">씨네봄 상영관</span><span class="e">On Cinebom</span></h3>
-          <p><span class="k">판권으로 충분히 거둔 뒤 감독이 원하면 상영관에 공개해 시청·후원 수익을 이어 갑니다.</span><span class="e">Once rights sales have run their course, the director can release it on Cinebom to keep earning from views and sponsorship.</span></p>
+          <h3 data-t="flow.s5">씨네봄 상영관</h3>
+          <p data-t="flow.s5t">감독이 원하면 상영관에 공개합니다.</p>
         </div>
-        <div class="by"><span><span class="k">공개작은 평론 뒤 바로 상영관으로 갑니다</span><span class="e">Released works go straight to the screen after review</span></span></div>
+        <div class="by"><p data-t="flow.by">공개작은 평론 뒤 바로 상영관으로 갑니다</p></div>
       </div>
-
       <div class="two">
         <div class="panel">
-          <p class="sub"><span class="k">바로 공개</span><span class="e">Released now</span></p>
-          <h3><span class="k">공개작</span><span class="e">Released works</span></h3>
-          <p><span class="k">씨네봄 상영관에서 전편을 공개하는 작품입니다.</span><span class="e">Shown in full on Cinebom.</span></p>
-          <ul class="k">
-            <li>평론과 함께 정식 작품관에서 상영합니다</li>
-            <li>시청·후원 수익을 감독에게 정산합니다</li>
-            <li>감독이 동의하면 이 사이트에서 판권 문의도 받습니다</li>
-          </ul>
-          <ul class="e">
-            <li>Streams in the Main hall alongside its reviews</li>
-            <li>Viewing and sponsorship income is paid to the director</li>
-            <li>With the director's consent, it is also open to rights inquiries here</li>
-          </ul>
+          <p class="sub" data-t="open.sub">바로 공개</p>
+          <h3 data-t="open.title">공개작</h3>
+          <p data-t="open.text">씨네봄 상영관에서 전편을 공개하는 작품입니다.</p>
+          <ul id="openList"></ul>
         </div>
         <div class="panel">
-          <p class="sub"><span class="k">공개 전에 먼저</span><span class="e">Before release</span></p>
-          <h3><span class="k">판매작</span><span class="e">Unreleased works</span></h3>
-          <p><span class="k">영화제와 판권 판매를 먼저 하려고 공개를 미루는 작품입니다.</span><span class="e">Held back from release so festivals and buyers see it first.</span></p>
-          <ul class="k">
-            <li>큰 영화제는 첫 상영을 원하고, 공개되지 않은 작품이 판권 값도 높습니다</li>
-            <li>그동안 예고편, 스틸, 포스터 같은 홍보 자료만 공개합니다</li>
-            <li>전편은 확인된 구매자와 영화제에 이름 워터마크가 들어간 시사 링크로만 보냅니다</li>
-            <li>정식 감독이 작품 판권 계약을 맺은 작품만 판매작이 될 수 있습니다</li>
-          </ul>
-          <ul class="e">
-            <li>Major festivals want premieres, and unreleased titles command higher licence fees</li>
-            <li>Only promotional material such as trailers, stills and posters is public</li>
-            <li>Full screeners go only to verified buyers and festivals, watermarked with the viewer's name</li>
-            <li>Only official directors' works under a rights agreement can be held this way</li>
-          </ul>
+          <p class="sub" data-t="sale.sub">공개 전에 먼저</p>
+          <h3 data-t="sale.title">판매작</h3>
+          <p data-t="sale.text">영화제와 판권 판매를 먼저 하려고 공개를 미루는 작품입니다.</p>
+          <ul id="saleList"></ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="block alt" id="about">
+  <!-- 08 운영 원칙 -->
+  <section class="block alt" id="principles">
     <div class="wrap">
-      <p class="kicker"><span class="k">회사 소개</span><span class="e">About us</span></p>
-      <h2 class="k">평론이 먼저인 상영 플랫폼</h2>
-      <h2 class="e">A screening platform where critics come first</h2>
-      <p class="lead"><span class="k">씨네봄은 2026년 12월 문을 연 영상 플랫폼 회사입니다. 다른 OTT에서 찾기 어려운 독립 영화와 시리즈, 그리고 그것을 만드는 신인 감독과 함께 성장하는 것을 목표로 합니다.</span><span class="e">Cinebom is a video platform company founded in December 2026. We aim to grow alongside new directors and the independent films and series other streamers overlook.</span></p>
-      <div class="facts">
-        <div><h3><span class="k">두 상영관</span><span class="e">Two halls</span></h3><p><span class="k">누구나 작품을 올리는 도전관과, 정식 감독의 작품과 평론을 거친 작품을 상영하는 정식 작품관이 있습니다.</span><span class="e">The Challenge hall is open to anyone. The Main hall shows official directors' works and works that passed critic review.</span></p></div>
-        <div><h3><span class="k">평론이 먼저</span><span class="e">Critics first</span></h3><p><span class="k">정식 작품관의 작품은 평론가가 먼저 보고 평을 남깁니다. 관객은 평론과 함께 작품을 고릅니다.</span><span class="e">Critics review every Main hall work first, so viewers choose with reviews in hand.</span></p></div>
-        <div><h3><span class="k">보는 것은 무료</span><span class="e">Free to watch</span></h3><p><span class="k">관객은 광고와 함께 무료로 봅니다. 멤버십 회원은 광고 없이 보고, 회비 일부가 감독 후원으로 갑니다.</span><span class="e">Viewers watch free with ads. Members watch ad-free, and part of their fee goes to directors as sponsorship.</span></p></div>
-        <div><h3><span class="k">감독과 함께</span><span class="e">With directors</span></h3><p><span class="k">정식 감독에게 시청·후원·판권 수익을 정산하고, 광고비 지원과 PPL·판권 영업을 함께합니다.</span><span class="e">Official directors receive viewing, sponsorship and rights income, with ad support, brand deals and rights sales.</span></p></div>
+      <p class="kicker" data-t="sub.principles">운영 원칙</p>
+      <h2 data-t="pr.title">창작자의 권리와 관객의 신뢰를 지킵니다</h2>
+      <div class="prin" id="prGrid"></div>
+    </div>
+  </section>
+
+  <!-- 09 현황과 일정 -->
+  <section class="block" id="status">
+    <div class="wrap">
+      <p class="kicker" data-t="sub.status">현황과 일정</p>
+      <h2 data-t="st.title">지금 씨네봄은</h2>
+      <p class="lead" data-t="st.lead">2026년 12월 기준이며, 일정은 계획입니다.</p>
+      <div class="status">
+        <div>
+          <h3 class="h3" data-t="st.now">현황</h3>
+          <dl class="now-list" id="stNow"></dl>
+        </div>
+        <div>
+          <h3 class="h3" data-t="st.plan">추진 일정</h3>
+          <ol class="timeline" id="stPlan"></ol>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="sites">
+  <!-- 10 운영하는 곳 -->
+  <section class="block alt" id="sites">
     <div class="wrap">
-      <p class="kicker"><span class="k">운영하는 곳</span><span class="e">Our sites</span></p>
-      <h2 class="k">관객, 창작자, 파트너가 들어오는 곳</h2>
-      <h2 class="e">Where viewers, creators and partners come in</h2>
-      <p class="lead"><span class="k">씨네봄은 관객이 작품을 보는 상영관과, 지금 보고 계신 회사 사이트를 운영합니다. 감독·평론가 지원과 판권 문의는 이 회사 사이트에서 받습니다.</span><span class="e">Cinebom runs two sites: the screen where audiences watch, and this company site, which also takes creator applications and rights inquiries.</span></p>
-      <div class="tickets" style="--sec:var(--bg)">
-        <div class="ticket" aria-disabled="true">
-          <p class="who"><span class="k">관객</span><span class="e">For viewers</span></p>
-          <h3><span class="k">씨네봄 상영관</span><span class="e">Cinebom screen</span></h3>
-          <p><span class="k">정식 작품관과 도전관에서 영화와 시리즈를 봅니다.</span><span class="e">Watch films and series in the Main hall and the Challenge hall.</span></p>
-          <p class="url"><span class="k">주소는 공개할 때 안내합니다</span><span class="e">Address announced at launch</span></p>
-          <div class="stub"><span class="badge soon"><span class="k">준비 중</span><span class="e">Coming soon</span></span><span class="go off"><span class="k">곧 공개</span><span class="e">Opening soon</span></span></div>
-        </div>
+      <h2 class="h2s" data-t="sites.title">관객, 창작자, 파트너가 들어오는 곳</h2>
+      <p class="lead" data-t="sites.lead">씨네봄은 관객이 작품을 보는 상영관과, 지금 보고 계신 회사 사이트를 운영합니다.</p>
+      <div class="tickets">
+        <button class="ticket" type="button" data-ott>
+          <span class="who" data-t="tk1.who">관객</span>
+          <span class="tn" data-t="tk1.name">씨네봄 상영관</span>
+          <span class="tx" data-t="tk1.text">정식 작품관과 도전관에서 영화와 시리즈를 무료로 봅니다.</span>
+          <span class="url" data-t="tk1.url">출시 준비 중</span>
+          <span class="stub"><span class="badge soon" data-t="tk1.badge">준비 중</span><span class="go" data-t="tk1.go">들어가기 →</span></span>
+        </button>
         <a class="ticket" href="recruit.html">
-          <p class="who"><span class="k">감독·평론가</span><span class="e">For creators</span></p>
-          <h3><span class="k">감독·평론가 지원</span><span class="e">Directors &amp; critics</span></h3>
-          <p><span class="k">정식 감독과 평론가 2기를 모집합니다. 모집 안내를 읽고 지원서를 냅니다.</span><span class="e">Our second cohort of official directors and critics. Read the guide and apply (in Korean).</span></p>
-          <p class="url"><span class="k">이 사이트 › 감독·평론가 지원</span><span class="e">This site › Join as a creator</span></p>
-          <div class="stub"><span class="badge live"><i></i><span class="k">모집 중</span><span class="e">Open</span></span><span class="go"><span class="k">지원 안내 보기 →</span><span class="e">Read the guide →</span></span></div>
+          <span class="who" data-t="tk2.who">감독·평론가</span>
+          <span class="tn" data-t="nav.recruit">감독·평론가 지원</span>
+          <span class="tx" data-t="tk2.text">정식 감독과 평론가 2기를 모집합니다.</span>
+          <span class="url"><span data-t="tk.here">이 사이트 › </span><span data-t="nav.recruit">감독·평론가 지원</span></span>
+          <span class="stub"><span class="badge live"><i></i><span data-t="tk2.badge">모집 중</span></span><span class="go" data-t="tk2.go">지원 안내 보기 →</span></span>
         </a>
         <a class="ticket" href="#works">
-          <p class="who"><span class="k">구매자·파트너</span><span class="e">For buyers &amp; partners</span></p>
-          <h3><span class="k">작품과 판권</span><span class="e">Works &amp; rights</span></h3>
-          <p><span class="k">판권 문의가 가능한 작품을 보고, 판권 구매와 상영, 협업을 문의합니다.</span><span class="e">Browse titles open to licensing and ask about rights, screenings or partnerships.</span></p>
-          <p class="url"><span class="k">이 사이트 › 작품과 판권</span><span class="e">This site › Works &amp; rights</span></p>
-          <div class="stub"><span class="badge soon"><span class="k">작품 준비 중</span><span class="e">Titles coming</span></span><span class="go"><span class="k">작품 보기 →</span><span class="e">View works →</span></span></div>
+          <span class="who" data-t="tk3.who">구매자·파트너</span>
+          <span class="tn" data-t="nav.works">작품과 판권</span>
+          <span class="tx" data-t="tk3.text">판권 문의가 가능한 작품을 보고 문의합니다.</span>
+          <span class="url"><span data-t="tk.here">이 사이트 › </span><span data-t="nav.works">작품과 판권</span></span>
+          <span class="stub"><span class="badge soon" data-t="tk3.badge">작품 준비 중</span><span class="go" data-t="tk3.go">작품 보기 →</span></span>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="block alt" id="partners">
+  <!-- 11 협력 -->
+  <section class="block" id="partners">
     <div class="wrap">
-      <p class="kicker"><span class="k">함께 일하기</span><span class="e">Work with us</span></p>
-      <h2 class="k">이런 분들과 함께 일합니다</h2>
-      <h2 class="e">Who we work with</h2>
-      <div class="who4">
-        <div><h3><span class="k">판권 구매자</span><span class="e">Rights buyers</span></h3><p><span class="k">해외 OTT, 배급사, 방송사. 작품을 보고 문의하시면 확인 후 시사 링크를 보내 드립니다.</span><span class="e">Streamers, distributors and broadcasters. Ask about a title and, once verified, we'll send a screener.</span></p><a href="#contact" data-type="rights"><span class="k">판권 문의 →</span><span class="e">Rights inquiry →</span></a></div>
-        <div><h3><span class="k">영화제·상영관</span><span class="e">Festivals &amp; cinemas</span></h3><p><span class="k">판매작의 첫 상영과 신인 감독 단편 기획전 상영을 함께 준비합니다.</span><span class="e">Premieres of unreleased works and curated programmes of new directors' shorts.</span></p><a href="#contact" data-type="festival"><span class="k">상영 문의 →</span><span class="e">Screening inquiry →</span></a></div>
-        <div><h3><span class="k">브랜드</span><span class="e">Brands</span></h3><p><span class="k">PPL과 협업은 작품 기획 단계부터 감독과 함께 정합니다.</span><span class="e">Product placement and partnerships are planned with the director from development.</span></p><a href="#contact" data-type="ppl"><span class="k">협업 문의 →</span><span class="e">Partnership inquiry →</span></a></div>
-        <div><h3><span class="k">감독·평론가</span><span class="e">Directors &amp; critics</span></h3><p><span class="k">정식 감독과 평론가는 '감독·평론가 지원'에서 모집 안내를 읽고 지원할 수 있습니다.</span><span class="e">Official directors and critics can read the guide and apply under "Join as a creator" (in Korean).</span></p><a href="recruit.html"><span class="k">지원 안내 →</span><span class="e">Read the guide →</span></a></div>
-      </div>
+      <p class="kicker" data-t="sub.partners">협력</p>
+      <h2 data-t="pt.title">함께 일할 곳을 찾습니다</h2>
+      <p class="lead" data-t="pt.lead">협력 방식은 상대 기관의 일정과 요청에 맞춰 함께 정합니다.</p>
+      <div class="who4" id="ptGrid"></div>
     </div>
   </section>
 
   <section class="block closing">
     <div class="wrap">
       <div>
-        <h2 class="k">찾고 계신 작품이 있나요?</h2>
-        <h2 class="e">Looking for a title?</h2>
-        <p><span class="k">판권 문의가 가능한 작품을 보거나, 바로 문의해 주세요.</span><span class="e">Browse titles open to licensing, or get in touch.</span></p>
+        <h2 data-t="end.title">찾고 계신 작품이 있나요?</h2>
+        <p data-t="end.text">판권 문의가 가능한 작품을 보거나, 바로 메일로 문의해 주세요.</p>
       </div>
       <div class="cta">
-        <a class="btn brand" href="#works"><span class="k">작품과 판권 보기</span><span class="e">View works &amp; rights</span></a>
-        <a class="btn line" href="#contact"><span class="k">문의하기</span><span class="e">Contact us</span></a>
+        <a class="btn brand" href="#works" data-t="end.works">작품과 판권 보기</a>
+        <button class="btn line" type="button" data-mail="general" data-t="mail.now">바로 메일 보내기</button>
       </div>
     </div>
   </section>
 </div>
 
-<!-- 작품과 판권 -->
+<!-- ============ 작품과 판권 ============ -->
 <div class="view" data-view="works" hidden>
   <section class="page-head">
     <div class="wrap">
-      <p class="kicker"><span class="k">작품과 판권</span><span class="e">Works &amp; rights</span></p>
-      <h1 class="k">판권 문의가 가능한 작품</h1>
-      <h1 class="e">Titles open to licensing</h1>
-      <p class="lead"><span class="k">씨네봄 정식 감독의 판매작과, 감독이 동의한 공개작입니다. 가격은 공개하지 않으며, 전편은 확인된 구매자에게 이름 워터마크가 들어간 시사 링크로 보내 드립니다.</span><span class="e">Unreleased works by Cinebom's official directors, plus released works whose directors have agreed. Prices are not listed. Verified buyers receive full screeners watermarked with their name.</span></p>
-      <p class="notice"><b class="k">예시 화면</b><b class="e">Sample</b><span><span class="k">아직 등록된 작품이 없습니다. 아래 작품은 모두 화면 예시이며, 첫 정식 감독의 작품이 정해지면 실제 작품으로 바뀝니다.</span><span class="e">No titles are listed yet. Every title below is a sample layout and will be replaced once our first official directors' works are ready.</span></span></p>
-      <div class="filters">
-        <div class="fg" id="chips"></div>
-        <div class="fg" id="lines"></div>
+      <p class="kicker" data-t="nav.works">작품과 판권</p>
+      <h1 data-t="works.title">판권 문의가 가능한 작품</h1>
+      <p class="lead" data-t="works.lead">씨네봄 정식 감독의 판매작과, 감독이 동의한 공개작입니다.</p>
+      <p class="notice"><b data-t="works.nb">예시 화면</b><span data-t="works.notice">아직 등록된 작품이 없습니다. 아래 작품은 모두 화면 예시입니다.</span></p>
+
+      <form class="search" id="searchForm" role="search">
+        <label class="sr" for="q" data-t="search.ph">제목, 감독, 장르, 줄거리로 검색</label>
+        <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input id="q" type="search" autocomplete="off" enterkeyhint="search" data-tp="search.ph" placeholder="제목, 감독, 장르, 줄거리로 검색">
+        <button class="search-x" type="button" id="qClear" data-ta="search.clear" aria-label="검색어 지우기" hidden>×</button>
+        <button class="search-go" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span data-t="search.btn">검색</span></button>
+      </form>
+
+      <div class="fbar">
+        <div class="frow" role="group" data-ta="f.status" aria-label="진행 상태">
+          <span class="flabel" data-t="f.status">진행 상태</span>
+          <div class="chips" id="chips"></div>
+        </div>
+        <div class="selects">
+          <label class="sel"><span data-t="f.line">구분</span><select id="fLine"></select></label>
+          <label class="sel"><span data-t="f.form">형식</span><select id="fForm"></select></label>
+          <label class="sel"><span data-t="f.right">감독이 허락한 권리</span><select id="fRight"></select></label>
+          <label class="sel"><span data-t="f.terr">판매 가능 지역</span><select id="fTerr"></select></label>
+          <label class="sel"><span data-t="f.sort">정렬</span><select id="fSort"></select></label>
+        </div>
+        <div class="fmeta">
+          <p class="count" id="count" aria-live="polite"></p>
+          <button class="reset" type="button" id="fReset" data-t="f.reset">필터 초기화</button>
+        </div>
       </div>
+
       <div class="grid" id="grid"></div>
-      <p class="empty" id="empty" hidden><span class="k">이 조건에 맞는 작품이 없습니다.</span><span class="e">No titles match these filters.</span></p>
+      <div class="empty" id="empty" hidden>
+        <p data-t="works.empty">조건에 맞는 작품이 없습니다.</p>
+        <button class="btn line" type="button" data-reset data-t="f.reset">필터 초기화</button>
+      </div>
     </div>
   </section>
   <section class="block">
     <div class="wrap">
-      <h2 class="k">판권 문의는 이렇게 진행됩니다</h2>
-      <h2 class="e">How licensing works</h2>
-      <ol class="buy">
-        <li><b><span class="k">문의</span><span class="e">Inquiry</span></b><span><span class="k">작품과 원하는 지역, 이용 방식을 알려 주세요.</span><span class="e">Tell us the title, territory and type of use.</span></span></li>
-        <li><b><span class="k">구매자 확인</span><span class="e">Verification</span></b><span><span class="k">회사와 이용 목적을 확인합니다.</span><span class="e">We confirm your company and intended use.</span></span></li>
-        <li><b><span class="k">시사 링크</span><span class="e">Screener</span></b><span><span class="k">이름 워터마크가 들어간, 기간이 정해진 시사 링크를 보내 드립니다.</span><span class="e">You receive a time-limited screener watermarked with your name.</span></span></li>
-        <li><b><span class="k">조건 협의와 계약</span><span class="e">Terms and contract</span></b><span><span class="k">감독의 동의를 받아 조건을 정하고 계약합니다.</span><span class="e">Terms are agreed with the director's consent, then we sign.</span></span></li>
-      </ol>
-      <div class="cta"><a class="btn brand" href="#contact" data-type="rights"><span class="k">판권 문의하기</span><span class="e">Send a rights inquiry</span></a></div>
+      <h2 class="h2s" data-t="buy.title">판권 문의는 이렇게 진행됩니다</h2>
+      <ol class="buy" id="buySteps"></ol>
+      <div class="cta">
+        <button class="btn brand" type="button" data-mail="general" data-t="mail.now">바로 메일 보내기</button>
+        <a class="btn line" href="#contact" data-type="rights" data-t="buy.form">문의 양식</a>
+      </div>
     </div>
   </section>
 </div>
 
-<!-- 문의 -->
+<!-- ============ 작품 상세 ============ -->
+<div class="view" data-view="work" hidden>
+  <section class="page-head detail-head">
+    <div class="wrap" id="detail"></div>
+  </section>
+</div>
+
+<!-- ============ 문의 ============ -->
 <div class="view" data-view="contact" hidden>
-  <section class="page-head" style="padding-bottom:clamp(64px,9vw,112px)">
+  <section class="page-head contact-head">
     <div class="wrap">
-      <p class="kicker"><span class="k">문의</span><span class="e">Contact</span></p>
-      <h1 class="k">씨네봄에 문의하기</h1>
-      <h1 class="e">Contact Cinebom</h1>
-      <p class="lead"><span class="k">판권 구매, 영화제 상영, PPL·협업에 대해 알려 주세요. 감독·평론가 지원은 '감독·평론가 지원' 메뉴에서 받습니다.</span><span class="e">Tell us about licensing, festival screenings or brand partnerships. Director and critic applications go through "Join as a creator".</span></p>
+      <p class="kicker" data-t="nav.contact">문의</p>
+      <h1 data-t="c.title">씨네봄에 문의하기</h1>
+      <p class="lead" data-t="c.lead">판권 구매, 시사 링크, 영화제 상영, PPL·협업에 대해 알려 주세요.</p>
       <div class="cgrid">
         <form id="form" novalidate>
           <fieldset class="f">
-            <legend><span class="k">문의 종류</span><span class="e">Type of inquiry</span></legend>
-            <div class="types">
-              <label class="rc"><input type="radio" name="type" value="rights" checked><span><span class="k">판권 구매</span><span class="e">Licensing</span></span></label>
-              <label class="rc"><input type="radio" name="type" value="festival"><span><span class="k">영화제·상영</span><span class="e">Festival / screening</span></span></label>
-              <label class="rc"><input type="radio" name="type" value="ppl"><span><span class="k">PPL·협업</span><span class="e">Brand partnership</span></span></label>
-              <label class="rc"><input type="radio" name="type" value="etc"><span><span class="k">기타</span><span class="e">Other</span></span></label>
-            </div>
+            <legend data-t="c.type">문의 종류</legend>
+            <div class="types" id="types"></div>
           </fieldset>
           <div class="row2">
-            <div class="f"><label for="f-name"><span class="k">이름</span><span class="e">Name</span><span class="req">*</span></label><input id="f-name" autocomplete="name"></div>
-            <div class="f"><label for="f-org"><span class="k">회사·기관</span><span class="e">Company</span></label><input id="f-org" autocomplete="organization"></div>
-            <div class="f"><label for="f-country"><span class="k">국가</span><span class="e">Country</span></label><input id="f-country" autocomplete="country-name"></div>
-            <div class="f"><label for="f-email"><span class="k">이메일</span><span class="e">Email</span><span class="req">*</span></label><input id="f-email" type="email" autocomplete="email"></div>
+            <div class="f"><label for="f-name"><span data-t="c.name">이름</span><span class="req" data-ta="c.req" aria-label="필수">*</span></label><input id="f-name" autocomplete="name"></div>
+            <div class="f"><label for="f-org" data-t="c.org">회사·기관</label><input id="f-org" autocomplete="organization"></div>
+            <div class="f"><label for="f-country" data-t="c.country">국가</label><input id="f-country" autocomplete="country-name"></div>
+            <div class="f"><label for="f-email"><span data-t="c.email">이메일</span><span class="req" data-ta="c.req" aria-label="필수">*</span></label><input id="f-email" type="email" autocomplete="email"></div>
           </div>
-          <div class="f"><label for="f-work"><span class="k">관심 작품</span><span class="e">Title of interest</span></label><select id="f-work"></select></div>
-          <div class="f"><label for="f-msg"><span class="k">내용</span><span class="e">Message</span><span class="req">*</span></label><textarea id="f-msg"></textarea><p class="hint"><span class="k">판권 문의라면 원하는 지역과 이용 방식(OTT, 방송, 상영 등)을 적어 주세요.</span><span class="e">For licensing, please include territory and type of use (streaming, broadcast, screenings).</span></p></div>
-          <p class="err" id="err" hidden></p>
-          <button class="btn brand" type="submit"><span class="k">보낼 메일 만들기</span><span class="e">Prepare email</span></button>
-          <p class="hint"><span class="k">이 페이지는 입력한 내용을 저장하지 않습니다. 버튼을 누르면 메일 앱으로 보낼 내용을 만들어 드립니다.</span><span class="e">This page doesn't store anything. The button prepares an email for your mail app.</span></p>
-          <div class="out" id="out" hidden>
-            <h3><span class="k">보낼 내용</span><span class="e">Your message</span></h3>
-            <pre id="out-text"></pre>
-            <div class="cta">
-              <a class="btn brand" id="mailto" href="#"><span class="k">메일 앱에서 보내기</span><span class="e">Open in mail app</span></a>
-              <button class="btn line" type="button" id="copy"><span class="k">내용 복사</span><span class="e">Copy text</span></button>
-            </div>
-            <p class="hint" id="copied" aria-live="polite"><span class="k">메일 앱이 열리지 않으면 내용을 복사해 seojihan77@gmail.com 으로 보내 주세요.</span><span class="e">If your mail app doesn't open, copy the text and send it to seojihan77@gmail.com.</span></p>
-          </div>
+          <div class="f"><label for="f-work" data-t="c.work">관심 작품</label><select id="f-work"></select></div>
+          <div class="f"><label for="f-use" data-t="c.use">원하는 지역과 이용 방식</label><input id="f-use" data-tp="c.useph" placeholder="예: 일본, 광고형 OTT, 3년"></div>
+          <div class="f"><label for="f-msg"><span data-t="c.msg">내용</span><span class="req" data-ta="c.req" aria-label="필수">*</span></label><textarea id="f-msg"></textarea></div>
+          <p class="err" id="err" role="alert" hidden></p>
+          <button class="btn brand" type="submit" data-t="c.submit">메일 쓰기</button>
+          <p class="hint" data-t="c.note">이 사이트는 입력한 내용을 저장하지 않습니다.</p>
         </form>
         <aside class="card">
-          <h3><span class="k">연락처</span><span class="e">Get in touch</span></h3>
+          <h3 data-t="c.aside">연락처</h3>
           <dl>
-            <dt><span class="k">이메일</span><span class="e">Email</span></dt>
-            <dd><a href="mailto:seojihan77@gmail.com">seojihan77@gmail.com</a></dd>
-            <dt><span class="k">문의 언어</span><span class="e">Languages</span></dt>
-            <dd><span class="k">한국어, 영어</span><span class="e">Korean, English</span></dd>
-            <dt><span class="k">시사 링크</span><span class="e">Screeners</span></dt>
-            <dd><span class="k">확인된 구매자와 영화제에만 보내 드립니다</span><span class="e">Sent to verified buyers and festivals only</span></dd>
-            <dt><span class="k">감독·평론가 지원</span><span class="e">Creator applications</span></dt>
-            <dd><a href="recruit.html"><span class="k">감독·평론가 지원 안내</span><span class="e">Creator guide</span></a></dd>
-            <dt><span class="k">회사</span><span class="e">Company</span></dt>
-            <dd><span class="k">씨네봄 · 영상물 제공 서비스업</span><span class="e">Cinebom · video streaming service</span></dd>
+            <dt data-t="c.email">이메일</dt>
+            <dd><a href="mailto:jun752883@gmail.com" data-mail-link>jun752883@gmail.com</a></dd>
+            <dd><button class="btn brand sm" type="button" data-mail="general" data-t="mail.now">바로 메일 보내기</button></dd>
+            <dt data-t="c.langs">문의 언어</dt>
+            <dd>한국어 · English · 日本語 · 中文</dd>
+            <dt data-t="c.screeners">시사 링크</dt>
+            <dd data-t="c.screenersv">확인된 구매자와 영화제에만 보내 드립니다.</dd>
+            <dt data-t="c.creators">감독·평론가 지원</dt>
+            <dd><a href="recruit.html" data-t="c.creatorsv">모집 안내 보기 (한국어)</a></dd>
+            <dt data-t="c.company">회사</dt>
+            <dd data-t="c.companyv">씨네봄 (CINEBOM) · 영상물 제공 서비스업</dd>
           </dl>
         </aside>
       </div>
@@ -595,210 +421,72 @@ footer .brand img{width:26px;height:26px}
 </div>
 </main>
 
-<dialog id="dlg" aria-labelledby="dlg-t"><div class="dlg" id="dlg-body"></div></dialog>
+<!-- 메일 보내기 창 -->
+<dialog class="modal" id="mailDlg" aria-labelledby="mailTitle">
+  <form method="dialog" class="modal-in" id="mailForm">
+    <button class="x" type="submit" value="close" data-ta="ui.close" aria-label="닫기">×</button>
+    <h2 id="mailTitle" data-t="m.title">메일 보내기</h2>
+    <div class="f"><span class="flabel2" data-t="m.to">받는 사람</span><p class="to"><a href="mailto:jun752883@gmail.com" data-mail-link>jun752883@gmail.com</a></p></div>
+    <div class="f"><label for="mSubj" data-t="m.subject">제목</label><input id="mSubj"></div>
+    <div class="f"><label for="mBody" data-t="m.body">내용</label><textarea id="mBody" rows="9"></textarea></div>
+    <div class="cta mcta">
+      <a class="btn brand" id="mApp" href="mailto:jun752883@gmail.com" data-t="m.app">메일 앱으로 보내기</a>
+      <a class="btn line" id="mGmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jun752883@gmail.com" target="_blank" rel="noopener" data-t="m.gmail">Gmail로 보내기</a>
+      <button class="btn line" type="button" id="mCopy" data-t="m.copy">내용 복사</button>
+    </div>
+    <p class="hint" id="mHint" aria-live="polite" data-t="m.hint">메일 앱이 열리지 않으면 Gmail로 보내거나, 내용을 복사해 위 주소로 보내 주세요.</p>
+  </form>
+</dialog>
+
+<!-- OTT 안내 창 -->
+<dialog class="modal small" id="ottDlg" aria-labelledby="ottTitle">
+  <form method="dialog" class="modal-in center">
+    <div class="ott-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></div>
+    <h2 id="ottTitle" data-t="o.title">씨네봄 상영관</h2>
+    <p class="ott-t" data-t="o.text">지금은 아직 OTT 사이트가 출시되지 않았습니다. 잠시 기다려 주세요.</p>
+    <p class="hint" data-t="o.sub">2기 정식 감독·평론가를 선발한 뒤 문을 엽니다.</p>
+    <div class="cta center">
+      <button class="btn brand" type="submit" value="ok" data-t="o.ok">확인</button>
+      <a class="btn line" href="recruit.html" data-t="o.recruit">감독·평론가 지원 보기</a>
+    </div>
+  </form>
+</dialog>
+
+<!-- 스틸 크게 보기 -->
+<dialog class="lightbox" id="lb" data-ta="lb.title" aria-label="스틸 크게 보기">
+  <div class="lb-in">
+    <button class="x" type="button" id="lbClose" data-ta="ui.close" aria-label="닫기">×</button>
+    <img id="lbImg" src="data:," alt="">
+    <div class="lb-bar">
+      <button class="lb-nav" type="button" id="lbPrev" data-ta="d.prev" aria-label="이전">‹</button>
+      <p id="lbCap"></p>
+      <button class="lb-nav" type="button" id="lbNext" data-ta="d.next" aria-label="다음">›</button>
+    </div>
+  </div>
+</dialog>
 
 <footer>
   <div class="wrap">
     <span class="credits">END CREDITS</span>
     <div class="fl">
-      <a class="brand" href="#home"><img src="assets/icon.svg" alt="" width="26" height="26"><span class="k">씨네봄</span><span class="e">Cinebom</span></a>
-      <span class="k">영상물 제공 서비스업</span><span class="e">Video streaming service</span>
-      <a href="mailto:seojihan77@gmail.com">seojihan77@gmail.com</a>
-      <a href="#works"><span class="k">작품과 판권</span><span class="e">Works &amp; rights</span></a>
-      <a href="#contact"><span class="k">문의</span><span class="e">Contact</span></a>
-      <a href="recruit.html"><span class="k">감독·평론가 지원</span><span class="e">Join as a creator</span></a>
-      <a href="privacy.html"><span class="k">지원자 개인정보 처리방침</span><span class="e">Applicant privacy policy</span></a>
-      <span>© 2026 <span class="k">씨네봄</span><span class="e">Cinebom</span></span>
+      <a class="brand" href="#home"><img src="assets/icon.svg" alt="" width="26" height="26"><span data-t="brand">씨네봄</span></a>
+      <span data-t="ft.company">씨네봄 (CINEBOM) · 영상물 제공 서비스업</span>
+      <a href="mailto:jun752883@gmail.com" data-mail-link>jun752883@gmail.com</a>
+    </div>
+    <div class="fl fl2">
+      <a href="#home" data-t="nav.about">회사 소개</a>
+      <a href="#works" data-t="nav.works">작품과 판권</a>
+      <a href="#contact" data-t="nav.contact">문의</a>
+      <a href="recruit.html" data-t="nav.recruit">감독·평론가 지원</a>
+      <a href="privacy.html" data-t="ft.privacy">지원자 개인정보 처리방침</a>
+      <a href="#top" data-top data-t="ft.top">맨 위로</a>
+      <span>© 2026 <span data-t="brand">씨네봄</span></span>
     </div>
   </div>
 </footer>
 
-<script>
-{
-const MAIL='seojihan77@gmail.com';
-// 홍보 링크 끝의 ?from=이름 을 모집 페이지(app.js)와 같은 방식으로 기억한다
-try{const q=new URLSearchParams(location.search);const tag=(q.get('from')||q.get('utm_source')||'').replace(/[^0-9A-Za-z가-힣._-]/g,'').slice(0,40);if(tag)localStorage.setItem('cinebom-from',JSON.stringify({tag:tag,at:Date.now()}))}catch(e){}
-const $=(s,r=document)=>r.querySelector(s);
-const $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const B=a=>`<span class="k">${esc(a[0])}</span><span class="e">${esc(a[1])}</span>`;
-const ST={open:['판권 문의 가능','Available'],talks:['협의 중','In talks'],festival:['영화제 상영 중','Festival run'],done:['계약 완료','Licensed']};
-const LN={sale:['판매작 · 미공개','Unreleased'],open:['공개작 · 씨네봄 상영','Released on Cinebom']};
-const RS={ok:['가능','Available'],talk:['협의 중','In talks'],sold:['계약됨','Licensed']};
-const TY={rights:['판권 구매','Licensing'],festival:['영화제·상영','Festival / screening'],ppl:['PPL·협업','Brand partnership'],etc:['기타','Other']};
-const DIR=['예시 감독','Sample director'];
-const WORKS=[
- {id:'rain',t:['비 오는 편집실','Editing in the Rain'],f:['단편 영화 · 18분','Short film · 18 min'],g:['드라마','Drama'],line:'sale',st:'open',
-  log:['졸업 작품 마감 전날 밤, 파일을 모두 잃어버린 편집 담당 학생이 비 오는 학교 편집실에서 처음부터 다시 붙이기 시작한다.','The night before a graduation-film deadline, a student editor who has lost every file starts cutting again from scratch in a rain-soaked school edit suite.'],
-  hist:['공개 이력 없음 · 영화제 출품 준비 중','Never released · preparing festival submissions'],
-  r:[['전 세계','Worldwide','해외 OTT (구독·광고형)','Streaming (SVOD/AVOD)','ok'],['아시아','Asia','영화제·특별 상영','Festivals and special screenings','ok'],['전 세계','Worldwide','기내 상영','In-flight','ok']]},
- {id:'city',t:['밤의 배달부','Night Courier'],f:['시리즈 · 6화 · 화당 12분','Series · 6 × 12 min'],g:['스릴러','Thriller'],line:'sale',st:'talks',
-  log:['새벽 배달을 하는 대학생이 매일 같은 주소로 가는 빈 상자의 비밀을 쫓는다.','A student working night deliveries tracks down why an empty box goes to the same address every night.'],
-  hist:['공개 이력 없음','Never released'],
-  r:[['동남아시아','Southeast Asia','해외 OTT (구독형)','Streaming (SVOD)','talk'],['일본','Japan','해외 OTT','Streaming','ok'],['전 세계','Worldwide','리메이크','Remake','ok']]},
- {id:'sea',t:['마지막 배','The Last Ferry'],f:['단편 영화 · 24분','Short film · 24 min'],g:['드라마','Drama'],line:'sale',st:'festival',
-  log:['섬을 오가는 마지막 배편이 없어지는 날, 할머니와 손녀가 섬을 떠날지 정해야 한다.',"On the day the island's last ferry service ends, a grandmother and granddaughter must decide whether to leave."],
-  hist:['국내 단편 영화제 경쟁 부문 상영 중','In competition at a Korean short film festival'],
-  r:[['전 세계','Worldwide','해외 OTT','Streaming','ok'],['일본','Japan','극장·특별 상영','Theatrical and special screenings','ok'],['한국','Korea','IPTV·VOD','IPTV and VOD','ok']]},
- {id:'garden',t:['봄의 정원','Spring Garden'],f:['애니메이션 단편 · 11분','Animated short · 11 min'],g:['가족','Family'],line:'open',st:'open',
-  log:['아무도 돌보지 않던 옥상 정원에 작은 로봇이 씨앗을 심기 시작한다.','A small robot starts planting seeds in a rooftop garden nobody tends.'],
-  hist:['씨네봄 정식 작품관에서 상영 중','Streaming in the Cinebom Main hall'],
-  r:[['전 세계','Worldwide','해외 OTT','Streaming','ok'],['한국','Korea','캐릭터 상품','Character merchandise','ok'],['전 세계','Worldwide','교육용 상영','Educational screenings','ok']]},
- {id:'theater',t:['마지막 상영','Last Screening'],f:['단편 영화 · 15분','Short film · 15 min'],g:['드라마','Drama'],line:'open',st:'done',
-  log:['문을 닫는 동네 극장의 영사 기사가 마지막 필름을 건다.','The projectionist of a closing neighbourhood cinema threads the final reel.'],
-  hist:['씨네봄 정식 작품관에서 상영 중','Streaming in the Cinebom Main hall'],
-  r:[['한국','Korea','IPTV (비독점)','IPTV (non-exclusive)','sold'],['아시아','Asia','해외 OTT (비독점)','Streaming (non-exclusive)','sold']]},
- {id:'glass',t:['유리 너머','Through the Glass'],f:['AI 영화 · 9분','AI film · 9 min'],g:['SF','Sci-fi'],line:'sale',st:'open',
-  log:['사무실 유리창에 비친 내일의 자신을 본 직장인이 오늘을 바꾸려 한다.',"An office worker who sees tomorrow's self reflected in a window tries to change today."],
-  hist:['공개 이력 없음 · AI 영화제 출품 준비 중','Never released · preparing AI film festival submissions'],
-  r:[['전 세계','Worldwide','해외 OTT','Streaming','ok'],['전 세계','Worldwide','단편 채널 묶음','Shorts channel packages','ok']]}
-];
-let lang='ko',filt='all',line='all',openId=null;
-try{if(localStorage.getItem('cb-lang')==='en')lang='en'}catch(e){}
-const L=(k,e)=>lang==='en'?e:k;
-
-const card=w=>`<button type="button" class="work" data-id="${esc(w.id)}">
- <span class="poster"><img src="assets/posters/${esc(w.id)}.jpg" alt="" loading="lazy"><span class="ex">${B(['예시','Sample'])}</span><span class="sb s-${w.st}">${B(ST[w.st])}</span></span>
- <span class="wt">${B(w.t)}</span>
- <span class="ws"><span class="k">${esc(w.t[1])}</span><span class="e">${esc(w.t[0])}</span></span>
- <span class="wm">${B(w.f)} · ${B(w.g)}</span>
- <span class="wm">${B(LN[w.line])}</span>
- <span class="rts">${[...new Set(w.r.map(x=>x[2]+'|'+x[3]))].slice(0,3).map(x=>{const p=x.split('|');return `<span>${B(p)}</span>`}).join('')}</span>
-</button>`;
-
-function renderChips(){
- const keys=['all','open','talks','festival','done'];
- $('#chips').innerHTML=`<span>${B(['상태','Status'])}</span>`+keys.map(k=>{
-  const n=k==='all'?WORKS.length:WORKS.filter(w=>w.st===k).length;
-  return `<button type="button" class="chip" data-f="${k}" aria-pressed="${k===filt}">${B(k==='all'?['전체','All']:ST[k])}<span class="n">${n}</span></button>`}).join('');
- $('#lines').innerHTML=`<span>${B(['구분','Type'])}</span>`+[['all',['전체','All']],['sale',['판매작','Unreleased']],['open',['공개작','Released']]].map(([k,lb])=>{
-  const n=k==='all'?WORKS.length:WORKS.filter(w=>w.line===k).length;
-  return `<button type="button" class="chip" data-line="${k}" aria-pressed="${k===line}">${B(lb)}<span class="n">${n}</span></button>`}).join('');
-}
-function renderWorks(){
- const list=WORKS.filter(w=>(filt==='all'||w.st===filt)&&(line==='all'||w.line===line));
- $('#grid').innerHTML=list.map(card).join('');
- $('#empty').hidden=list.length>0;
-}
-function detail(w){
- const mats=w.line==='sale'
-  ?[[['예고편·스틸·포스터','Trailer, stills, poster'],['공개','Public']],[['작품 소개서','Sales sheet'],['국문·영문, 문의하신 분께 보내 드립니다','Korean and English, sent on request']],[['전편','Full work'],['확인된 구매자에게 시사 링크 (이름 워터마크, 기간 제한)','Screener for verified buyers (name watermark, time-limited)']]]
-  :[[['예고편·스틸·포스터','Trailer, stills, poster'],['공개','Public']],[['작품 소개서','Sales sheet'],['국문·영문, 문의하신 분께 보내 드립니다','Korean and English, sent on request']],[['전편','Full work'],['씨네봄 상영관에서 공개 중','Streaming on Cinebom']]];
- return `<button type="button" class="x" id="dlg-x" aria-label="${L('닫기','Close')}">×</button>
- <div class="dp"><span class="poster"><img src="assets/posters/${esc(w.id)}.jpg" alt=""><span class="ex">${B(['예시','Sample'])}</span></span></div>
- <div>
-  <p class="dtags"><span class="sb s-${w.st}">${B(ST[w.st])}</span><span class="ln">${B(LN[w.line])}</span></p>
-  <h2 id="dlg-t">${B(w.t)}</h2>
-  <p class="dsub"><span class="k">${esc(w.t[1])}</span><span class="e">${esc(w.t[0])}</span></p>
-  <p class="dmeta">${B(w.f)} · ${B(w.g)} · ${B(DIR)}</p>
-  <p class="dlog">${B(w.log)}</p>
-  <h3>${B(['판매 가능한 권리','Rights'])}</h3>
-  <div class="scroll"><table><thead><tr><th>${B(['지역','Territory'])}</th><th>${B(['이용 방식','Use'])}</th><th>${B(['상태','Status'])}</th></tr></thead>
-  <tbody>${w.r.map(x=>`<tr><td>${B([x[0],x[1]])}</td><td>${B([x[2],x[3]])}</td><td class="r-${x[4]}">${B(RS[x[4]])}</td></tr>`).join('')}</tbody></table></div>
-  <h3>${B(['영화제·공개 이력','Festivals and release'])}</h3>
-  <p style="margin:0">${B(w.hist)}</p>
-  <h3>${B(['자료','Materials'])}</h3>
-  <ul class="mat">${mats.map(m=>`<li><b>${B(m[0])}</b><span>${B(m[1])}</span></li>`).join('')}</ul>
-  <div class="cta"><a class="btn brand" href="#contact" data-work="${esc(w.id)}">${B(['이 작품 문의하기','Ask about this title'])}</a></div>
- </div>`;
-}
-const dlg=$('#dlg');
-function openWork(id){
- const w=WORKS.find(x=>x.id===id); if(!w)return;
- openId=id; $('#dlg-body').innerHTML=detail(w);
- if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','');
-}
-function closeDlg(){if(dlg.open){typeof dlg.close==='function'?dlg.close():dlg.removeAttribute('open')}openId=null}
-dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
-dlg.addEventListener('close',()=>{openId=null});
-
-function renderSelect(){
- const s=$('#f-work'),v=s.value;
- s.innerHTML=`<option value="">${esc(L('특정 작품 없음','No specific title'))}</option>`+WORKS.map(w=>`<option value="${esc(w.id)}">${esc(L(w.t[0],w.t[1]))} (${esc(L('예시','sample'))})</option>`).join('');
- s.value=v;
-}
-function setType(t){const r=$(`input[name=type][value="${t}"]`);if(r)r.checked=true}
-function setLang(l){
- lang=l;
- document.body.classList.toggle('en',l==='en');
- document.documentElement.lang=l;
- $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
- renderSelect();
- try{localStorage.setItem('cb-lang',l)}catch(e){}
-}
-
-const VIEWS=['home','works','contact'],ANCH=['flow','about','sites','partners'];
-const top=$('.top');
-let view='home';
-function solid(){top.classList.toggle('solid',view!=='home'||scrollY>30)}
-function route(){
- const h=location.hash.slice(1)||'home';
- view=VIEWS.includes(h)?h:'home';
- $$('.view').forEach(s=>{s.hidden=s.dataset.view!==view});
- const cur=view;
- $$('.nav a').forEach(a=>{if(a.dataset.v===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- closeDlg();
- if(ANCH.includes(h)){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}
- else window.scrollTo(0,0);
- solid();
-}
-addEventListener('hashchange',route);
-addEventListener('scroll',solid,{passive:true});
-
-document.addEventListener('click',e=>{
- const t=e.target;
- const same=t.closest('a[href^="#"]');
- if(same&&same.getAttribute('href')===(location.hash||'#home'))setTimeout(route);
- const f=t.closest('[data-f]');if(f){filt=f.dataset.f;renderChips();renderWorks();return}
- const ln=t.closest('[data-line]');if(ln){line=ln.dataset.line;renderChips();renderWorks();return}
- const w=t.closest('.work');if(w){openWork(w.dataset.id);return}
- if(t.closest('#dlg-x')){closeDlg();return}
- const lb=t.closest('[data-lang]');if(lb){setLang(lb.dataset.lang);return}
- const ty=t.closest('[data-type]');if(ty)setType(ty.dataset.type);
- const wk=t.closest('[data-work]');if(wk){setType('rights');$('#f-work').value=wk.dataset.work;closeDlg()}
-});
-
-const form=$('#form');
-let msgText='';
-form.addEventListener('submit',e=>{
- e.preventDefault();
- const v=id=>$(id).value.trim();
- const name=v('#f-name'),org=v('#f-org'),country=v('#f-country'),email=v('#f-email'),msg=v('#f-msg');
- const type=(form.querySelector('input[name=type]:checked')||{}).value||'etc';
- const wid=$('#f-work').value,work=WORKS.find(x=>x.id===wid);
- const err=$('#err');
- const miss=[];
- if(!name)miss.push(L('이름','name'));
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))miss.push(L('이메일','a valid email'));
- if(!msg)miss.push(L('내용','a message'));
- if(miss.length){err.textContent=L(`${miss.join(', ')}을(를) 적어 주세요.`,`Please add ${miss.join(', ')}.`);err.hidden=false;$('#out').hidden=true;return}
- err.hidden=true;
- const tl=L(TY[type][0],TY[type][1]);
- const subject=L(`[씨네봄 문의] ${tl} - ${org||name}`,`[Cinebom inquiry] ${tl} - ${org||name}`);
- const rows=[[L('문의 종류','Type'),tl],[L('이름','Name'),name],[L('회사·기관','Company'),org],[L('국가','Country'),country],[L('이메일','Email'),email],[L('관심 작품','Title'),work?L(work.t[0],work.t[1]):'']].filter(r=>r[1]);
- const body=rows.map(r=>`${r[0]}: ${r[1]}`).join('\n')+`\n\n${msg}`;
- msgText=`${L('받는 사람','To')}: ${MAIL}\n${L('제목','Subject')}: ${subject}\n\n${body}`;
- $('#out-text').textContent=msgText;
- $('#mailto').href=`mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
- $('#out').hidden=false;
- $('#out').scrollIntoView({block:'nearest'});
-});
-$('#copy').addEventListener('click',()=>{
- const c=$('#copied');
- const done=ok=>{c.textContent=ok?L('복사했습니다. 메일에 붙여 넣어 '+MAIL+' 으로 보내 주세요.','Copied. Paste it into an email to '+MAIL+'.'):L('복사하지 못했습니다. 위 내용을 직접 선택해 복사해 주세요.',"Couldn't copy. Please select the text above and copy it.")};
- try{navigator.clipboard.writeText(msgText).then(()=>done(true),()=>done(false))}catch(e){done(false)}
-});
-
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
- $('.dust').innerHTML=Array.from({length:26},()=>{const z=(1+r()*2.6).toFixed(1);return `<i style="left:${(r()*100).toFixed(1)}%;top:${(30+r()*70).toFixed(1)}%;width:${z}px;height:${z}px;--o:${(.25+r()*.5).toFixed(2)};--dx:${Math.round(r()*80-40)}px;animation-duration:${(9+r()*10).toFixed(1)}s;animation-delay:-${(r()*12).toFixed(1)}s"></i>`}).join('');
-}
-
-setLang(lang);
-renderChips();
-renderWorks();
-route();
-}
-</script>
+<script src="assets/site-i18n.js?v=2"></script>
+<script src="assets/site-data.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
 </body>
 </html>
