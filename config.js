@@ -15,11 +15,11 @@ window.RECRUIT = {
   firstRound: "",
 
   // 문의 주소 (화면에 보여요)
-  contactEmail: "jun752883@gmail.com",
+  contactEmail: "cinebom.official@gmail.com",
 
   /*
    * 지원서 접수 주소 — 구글 Apps Script 웹 앱 주소를 넣으세요.
-   * 지원서는 이 주소를 거쳐 jun752883@gmail.com 메일함으로 오고, 첨부 영상은 구글 드라이브에 저장됩니다.
+   * 지원서는 이 주소를 거쳐 cinebom.official@gmail.com 메일함으로 오고, 첨부 영상은 구글 드라이브에 저장됩니다.
    * 만드는 방법: apps-script/설치 방법.md
    *   예) "https://script.google.com/macros/s/AKfycb.../exec"
    */

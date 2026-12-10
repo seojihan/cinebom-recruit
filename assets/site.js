@@ -4,7 +4,7 @@
   var T = window.CB_T, D = window.CB_D;
   Object.keys(D.t).forEach(function (k) { T[k] = D.t[k]; });
 
-  var EMAIL = 'jun752883@gmail.com';
+  var EMAIL = 'cinebom.official@gmail.com';
   var LANGS = ['ko', 'en', 'ja', 'zh'];
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-Hant' };
   var HOME_ANCHORS = ['about', 'business', 'scope', 'halls', 'people', 'revenue', 'flow', 'principles', 'status', 'sites', 'partners'];

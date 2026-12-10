@@ -37,7 +37,7 @@ info: [
   [['운영 서비스', 'Services', '運営サービス', '營運服務'], ['씨네봄 상영관 (웹, PC·모바일), 씨네봄 회사·판권 사이트', 'Cinebom Screen (web, desktop and mobile) and this company and rights site', 'シネボム上映館（Web、PC・モバイル）、シネボム会社・ライツサイト', 'Cinebom 影院（網頁、電腦・手機）、Cinebom 公司與版權網站']],
   [['서비스 단계', 'Stage', 'サービス段階', '服務階段'], ['서비스 개발 완료, 2기 정식 감독·평론가 모집 중 (선발 후 공개)', 'Service built; recruiting our second cohort of directors and critics (opens after selection)', 'サービス開発完了、第2期公式監督・批評家を募集中（選考後に公開）', '服務開發完成，正在招募第二期正式導演與影評人（選拔後上線）']],
   [['상표', 'Trademark', '商標', '商標'], ['문자상표 「씨네봄」 제41류 출원 준비 중', 'Word mark “씨네봄” in Class 41, filing in preparation', '文字商標「씨네봄」第41類 出願準備中', '文字商標「씨네봄」第 41 類 申請準備中']],
-  [['문의', 'Contact', 'お問い合わせ', '聯絡'], ['jun752883@gmail.com', 'jun752883@gmail.com', 'jun752883@gmail.com', 'jun752883@gmail.com']]
+  [['문의', 'Contact', 'お問い合わせ', '聯絡'], ['cinebom.official@gmail.com', 'cinebom.official@gmail.com', 'cinebom.official@gmail.com', 'cinebom.official@gmail.com']]
 ],
 
 /* 핵심 가치 (표 1-2) */
