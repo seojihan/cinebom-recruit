@@ -76,7 +76,7 @@ window.CB_T = {
   'flow.s2': ['평론', 'Critics', '批評', '影評'],
   'flow.s2t': ['평론가가 먼저 보고 평을 남깁니다. 바로 공개할지, 판매작으로 먼저 내보낼지 감독과 정합니다.', 'Critics watch first and review. With the director, we decide whether to release now or hold it for sales.', '批評家が先に観て評価します。すぐ公開するか、未公開作品として先に出すかを監督と決めます。', '影評人先觀看並評論，再與導演決定立即公開，或作為未公開作品先行推出。'],
   'flow.s3': ['영화제', 'Festivals', '映画祭', '影展'],
-  'flow.s3t': ['공개하지 않은 채 영화제에 먼저 출품합니다. 씨네봄이 출품 준비와 비용을 지원합니다.', 'Unreleased works go to festivals first; we prepare submissions and cover the costs.', '未公開のまま映画祭に先に出品します。出品準備と費用はシネボムが支援します。', '以未公開狀態先投件影展，由 Cinebom 協助準備並支付費用。'],
+  'flow.s3t': ['공개하지 않은 채 영화제에 먼저 출품합니다. 씨네봄이 출품할 영화제를 고르고 출품 자료 준비를 돕습니다.', 'Unreleased works go to festivals first. We help choose festivals and prepare submission materials.', '未公開のまま映画祭に先に出品します。出品先の映画祭選びと出品資料の準備をシネボムがお手伝いします。', '以未公開狀態先投件影展。Cinebom 協助挑選影展並準備投件資料。'],
   'flow.s4': ['판권 판매', 'Rights sales', 'ライツ販売', '版權銷售'],
   'flow.s4t': ['이 사이트에 작품을 올리고 해외 OTT, 배급사, 방송사에 판권을 팝니다. 수익은 감독과 나눕니다.', 'We list works here and license them to streamers, distributors and broadcasters. Income is shared with the director.', 'このサイトに作品を掲載し、海外の配信サービス、配給会社、放送局にライツを販売します。収益は監督と分け合います。', '於本網站刊登作品，向海外串流平台、發行商與電視台銷售版權，收益與導演共享。'],
   'flow.s5': ['씨네봄 상영관', 'On Cinebom', 'シネボム上映館', 'Cinebom 影院'],

@@ -66,7 +66,7 @@ biz: [
     d: ['정식 감독을 선발해 서면 계약을 맺고, 홍보와 후원·수익 정산을 맡습니다.', 'We select official directors, sign written contracts, promote their work and handle sponsorship and payouts.', '公式監督を選考して書面契約を結び、宣伝と応援・収益の精算を担います。', '選拔正式導演並簽訂書面合約，負責宣傳、贊助與收益結算。'],
     r: ['후원 수수료', 'Sponsorship fee', '応援手数料', '贊助手續費'] },
   { t: ['판권·2차 사업', 'Rights and adaptations', 'ライツ・二次展開', '版權與衍生'],
-    d: ['정식 감독 작품의 국내외 판권을 영업하고, 판매작의 영화제 출품을 지원하며, 리메이크·웹툰화를 연결합니다.', 'We license official directors’ work at home and abroad, support festival runs for unreleased works, and broker remakes and webtoon adaptations.', '公式監督作品の国内外ライツを営業し、未公開作品の映画祭出品を支援し、リメイクやウェブトゥーン化をつなぎます。', '在國內外推廣正式導演作品的版權，支援未公開作品參加影展，並媒合翻拍與網漫改編。'],
+    d: ['정식 감독 작품의 국내외 판권을 영업하고, 판매작의 영화제 출품 준비를 도우며, 리메이크·웹툰화를 연결합니다.', 'We license official directors’ work at home and abroad, help unreleased works prepare festival submissions, and broker remakes and webtoon adaptations.', '公式監督作品の国内外ライツを営業し、未公開作品の映画祭出品準備を手伝い、リメイクやウェブトゥーン化をつなぎます。', '在國內外推廣正式導演作品的版權，協助未公開作品準備影展投件，並媒合翻拍與網漫改編。'],
     r: ['판권 수수료', 'Rights commission', 'ライツ手数料', '版權佣金'] },
   { t: ['협찬·상품', 'Partnerships and goods', '協賛・グッズ', '贊助與周邊'],
     d: ['작품 속 PPL과 브랜드 제휴를 연결하고, 작품 캐릭터와 장면을 활용한 굿즈를 만듭니다.', 'We connect brands with product placement and partnerships, and make merchandise from characters and scenes.', '作品内のPPLやブランド提携をつなぎ、キャラクターや場面を使ったグッズを制作します。', '媒合作品中的置入行銷與品牌合作，並以角色與場景製作周邊商品。'],
