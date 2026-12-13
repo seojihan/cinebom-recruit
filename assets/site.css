@@ -427,6 +427,10 @@ footer{border-top:1px solid var(--line);padding:46px 0 70px;font-size:14px;color
 footer .credits{display:block;font-size:12px;font-weight:800;letter-spacing:.3em;color:var(--warm);margin-bottom:14px}
 footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
 footer .fl2{margin-top:14px}
+footer .bizinfo{display:flex;flex-wrap:wrap;gap:4px 18px;margin:16px 0 0;font-size:12.5px;line-height:1.6}
+footer .bizinfo div{display:block;max-width:100%}
+footer .bizinfo dt{display:inline;color:var(--mu);font-weight:700;margin-right:6px}
+footer .bizinfo dd{display:inline;margin:0}
 footer a{color:var(--mu)}
 footer .brand{font-size:17px;margin:0;color:#fff}
 footer .brand img{width:26px;height:26px}

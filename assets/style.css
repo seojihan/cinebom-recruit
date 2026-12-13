@@ -480,3 +480,4 @@ input[type=file]::file-selector-button { margin-right: 14px; border: 0; backgrou
 .fee p { margin: 16px 0 0; color: var(--muted); font-size: 14.5px; }
 .fee p b { color: #fff; }
 @media (max-width: 560px) { .fee { padding: 22px 18px; } .fee table { font-size: 14px; } .fee th, .fee td { padding: 10px 6px; } }
+footer .biz { margin: 14px auto 0; max-width: 760px; font-size: 12px; line-height: 1.7; color: var(--dim); }

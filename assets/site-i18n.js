@@ -246,5 +246,12 @@ window.CB_T = {
   'o.recruit': ['감독·평론가 지원 보기', 'See creator recruiting', '監督・批評家の募集を見る', '查看導演・影評人招募'],
 
   'ft.company': ['씨네봄 (CINEBOM) · 영상물 제공 서비스업', 'Cinebom (CINEBOM) · video content service', 'シネボム（CINEBOM）・映像提供サービス業', 'Cinebom（CINEBOM）・影音內容提供服務業'],
+  'ft.b.name': ['상호', 'Business name', '商号', '商號'],
+  'ft.b.ceo': ['대표자', 'Representative', '代表者', '負責人'],
+  'ft.b.no': ['사업자등록번호', 'Business registration no.', '事業者登録番号', '營業登記號碼'],
+  'ft.b.addr': ['사업장 주소', 'Business address', '事業所住所', '營業地址'],
+  'ft.b.mail': ['이메일', 'Email', 'メール', '電子郵件'],
+  'ft.b.host': ['호스팅 제공자', 'Hosting provider', 'ホスティング提供者', '主機服務提供者'],
+  'ft.b.pm': ['개인정보 보호책임자', 'Privacy officer', '個人情報保護責任者', '個人資料保護負責人'],
   'ft.privacy': ['지원자 개인정보 처리방침', 'Applicant privacy policy (Korean)', '応募者の個人情報の取扱い（韓国語）', '應徵者個人資料處理方針（韓文）']
 };
