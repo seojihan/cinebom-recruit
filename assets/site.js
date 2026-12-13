@@ -7,7 +7,14 @@
   var EMAIL = 'cinebom.official@gmail.com';
   var LANGS = ['ko', 'en', 'ja', 'zh'];
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-Hant' };
-  var HOME_ANCHORS = ['about', 'business', 'scope', 'halls', 'people', 'revenue', 'flow', 'principles', 'status', 'sites', 'partners'];
+  /* 화면(view)마다 그 안에 있는 앵커. 주소 #앵커 로 오면 그 화면을 열고 그곳으로 내려갑니다 */
+  var ANCHORS = {
+    home: [],
+    about: ['about-co', 'people', 'principles', 'status', 'sites'],
+    business: ['biz-areas', 'flow', 'halls', 'scope', 'revenue', 'partners'],
+    works: ['agreement', 'catalogue'],
+    support: ['notices', 'faq', 'contact']
+  };
   var L = 0, lang = 'ko';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -92,7 +99,21 @@
     $('#stNow').innerHTML = D.statusNow.map(function (r) { return '<div><dt>' + esc(pick(r[0])) + '</dt><dd>' + esc(pick(r[1])) + '</dd></div>'; }).join('');
     $('#stPlan').innerHTML = D.statusPlan.map(function (r) { return '<li><b>' + esc(pick(r[0])) + '</b><span>' + esc(pick(r[1])) + '</span></li>'; }).join('');
     $('#ptGrid').innerHTML = D.partners.map(function (p) { return '<div><h3>' + esc(pick(p.t)) + '</h3><p>' + esc(pick(p.d)) + '</p><a href="#contact" data-type="' + p.type + '">' + esc(t('pt.go')) + '</a></div>'; }).join('');
-    $('#buySteps').innerHTML = D.buy.map(function (b) { return '<li><b>' + esc(pick(b.t)) + '</b><p>' + esc(pick(b.d)) + '</p></li>'; }).join('');
+    var buyHtml = D.buy.map(function (b) { return '<li><b>' + esc(pick(b.t)) + '</b><p>' + esc(pick(b.d)) + '</p></li>'; }).join('');
+    $('#buySteps').innerHTML = buyHtml;
+    $('#buySteps2').innerHTML = buyHtml;
+    $('#byRights').innerHTML = Object.keys(D.opt.right).map(function (k) { return '<span>' + esc(o('right', k)) + '</span>'; }).join('');
+    $('#byTerr').innerHTML = Object.keys(D.opt.terr).map(function (k) { return '<span>' + esc(o('terr', k)) + '</span>'; }).join('');
+    // 공지사항 (최신순)
+    var notes = D.notices.slice().sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; });
+    function nDate(d) { return d.replace(/-/g, '.'); }
+    $('#homeNotices').innerHTML = notes.slice(0, 4).map(function (n) {
+      return '<li><a href="' + n.go + '"><time datetime="' + n.d + '">' + nDate(n.d) + '</time><span>' + esc(pick(n.t)) + '</span></a></li>';
+    }).join('');
+    $('#noticeBody').innerHTML = notes.map(function (n) {
+      return '<tr><td><span class="ncat">' + esc(t('nc.' + n.c)) + '</span></td><td><a href="' + n.go + '">' + esc(pick(n.t)) + '</a></td><td><time datetime="' + n.d + '">' + nDate(n.d) + '</time></td></tr>';
+    }).join('');
+    renderFaq();
 
     // 문의 종류 (선택을 유지)
     var cur = ($('input[name="type"]:checked') || {}).value || 'rights';
@@ -107,7 +128,6 @@
     ws.value = wv;
     // 필터 선택지
     fillSelect('#fLine', [['', t('f.anyline')]].concat(Object.keys(D.opt.line).map(function (k) { return [k, o('line', k)]; })), S.line);
-    fillSelect('#fForm', [['', t('f.anyform')]].concat(Object.keys(D.opt.form).map(function (k) { return [k, o('form', k)]; })), S.form);
     fillSelect('#fRight', [['', t('f.anyright')]].concat(Object.keys(D.opt.right).map(function (k) { return [k, o('right', k)]; })), S.right);
     fillSelect('#fTerr', [['', t('f.anyterr')]].concat(Object.keys(D.opt.terr).filter(function (k) { return k !== 'world'; }).map(function (k) { return [k, o('terr', k)]; })), S.terr);
     fillSelect('#fSort', Object.keys(D.opt.sort).map(function (k) { return [k, o('sort', k)]; }), S.sort);
@@ -116,6 +136,17 @@
     var el = $(sel);
     el.innerHTML = opts.map(function (p) { return '<option value="' + esc(p[0]) + '">' + esc(p[1]) + '</option>'; }).join('');
     el.value = val;
+  }
+
+  /* ---------- 자주 묻는 질문 ---------- */
+  var FQ = 'all';
+  function renderFaq() {
+    $('#faqChips').innerHTML = ['all', 'rights', 'buyers', 'creators'].map(function (k) {
+      return '<button type="button" class="chip" data-fq="' + k + '" aria-pressed="' + (FQ === k) + '">' + esc(t('fq.' + k)) + '</button>';
+    }).join('');
+    $('#faqList').innerHTML = D.faq.filter(function (f) { return FQ === 'all' || f.c === FQ; }).map(function (f) {
+      return '<details class="fq"><summary><span class="fqc">' + esc(t('fq.' + f.c)) + '</span>' + esc(pick(f.q)) + '</summary><p>' + esc(pick(f.a)) + '</p></details>';
+    }).join('');
   }
 
   /* ---------- 작품 목록 ---------- */
@@ -149,7 +180,7 @@
       if (S.status === 'new') { if (!isNew(w)) return false; } else if (w.status !== S.status) return false;
     }
     if (S.line && w.line !== S.line) return false;
-    if (S.form && w.form !== S.form) return false;
+    if (skip !== 'form' && S.form && w.form !== S.form) return false;
     if ((S.right || S.terr) && !availableIn(w, S.right, S.terr)) return false;
     if (S.q) {
       var terms = S.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -174,21 +205,25 @@
     var base = D.works.filter(function (w) { return match(w, 'status'); });
     var counts = { all: base.length, 'new': base.filter(isNew).length };
     ['open', 'talks', 'festival', 'done'].forEach(function (k) { counts[k] = base.filter(function (w) { return w.status === k; }).length; });
+    var fbase = D.works.filter(function (w) { return match(w, 'form'); });
+    $('#formChips').innerHTML = [''].concat(Object.keys(D.opt.form)).map(function (k) {
+      var n = k ? fbase.filter(function (w) { return w.form === k; }).length : fbase.length;
+      return '<button type="button" class="chip" data-form="' + k + '" aria-pressed="' + (S.form === k) + '">' + esc(k ? o('form', k) : t('fq.all')) + '<span class="n">' + n + '</span></button>';
+    }).join('');
     $('#chips').innerHTML = Object.keys(D.opt.status).map(function (k) {
       return '<button type="button" class="chip" data-status="' + k + '" aria-pressed="' + (S.status === k) + '">' + esc(o('status', k)) + '<span class="n">' + counts[k] + '</span></button>';
     }).join('');
     var list = sorted(D.works.filter(function (w) { return match(w); }));
     $('#count').textContent = t('f.count', { n: list.length });
     $('#grid').innerHTML = list.map(function (w) {
-      var okRights = w.rights.filter(function (r) { return Object.keys(r.t).some(function (k) { return r.t[k] === 'ok'; }); }).slice(0, 4);
-      var aw = w.awards.length ? '<span>' + esc(t('card.awards', { n: w.awards.length })) + '</span>' : '';
+      var langs = w.langs.map(function (x) { return o('lang', x); }).join(', ');
       return '<a class="work" href="#work-' + w.id + '">' +
         '<span class="poster"><img src="assets/posters/' + w.id + '.jpg" alt="" loading="lazy" width="360" height="540">' +
         '<span class="pt"><span class="ex">' + esc(t('card.ex')) + '</span>' + (isNew(w) ? '<span class="nw">' + esc(t('card.new')) + '</span>' : '') + '</span>' + statusBadge(w) + '</span>' +
-        '<span class="wt">' + esc(pick(w.title)) + '</span>' +
-        '<span class="ws">' + esc(o('line', w.line)) + ' · ' + esc(o('form', w.form)) + ' · ' + esc(runtimeText(w)) + '</span>' +
-        '<span class="wm"><span><span class="star">★ ' + w.critic.avg.toFixed(1) + '</span> ' + esc(t('card.critic')) + '</span>' + aw + '</span>' +
-        '<span class="rts">' + okRights.map(function (r) { return '<span>' + esc(oShort(r.r)) + '</span>'; }).join('') + '</span>' +
+        '<span class="wbody"><span class="wt">' + esc(pick(w.title)) + (w.critic.n >= 3 ? '<span class="ok" role="img" aria-label="' + esc(t('card.ok')) + '" title="' + esc(t('card.ok')) + '">✓</span>' : '') + '</span>' +
+        '<span class="ws">' + esc(langs) + '</span>' +
+        '<span class="ws">' + esc(o('form', w.form)) + ' · ' + esc(runtimeText(w)) + '</span>' +
+        '<span class="wm"><span class="star">★ ' + w.critic.avg.toFixed(1) + '</span> ' + esc(t('card.critic')) + '</span></span>' +
         '</a>';
     }).join('');
     $('#empty').hidden = list.length > 0;
@@ -208,7 +243,7 @@
     var w = D.works.filter(function (x) { return x.id === id; })[0];
     var box = $('#detail');
     if (!w) {
-      box.innerHTML = '<a class="back" href="#works">' + esc(t('d.back')) + '</a><h1>' + esc(t('d.notfound')) + '</h1>';
+      box.innerHTML = '<section class="page-head"><div class="wrap"><a class="back" href="#works">' + esc(t('d.back')) + '</a><h1>' + esc(t('d.notfound')) + '</h1></div></section>';
       document.title = t('d.notfound') + ' | ' + t('brand');
       return;
     }
@@ -247,43 +282,80 @@
       '<button class="btn line" type="button" data-mail="work" data-kind="d.screener" data-id="' + w.id + '">' + esc(t('d.screener')) + '</button>' +
       '<button class="btn line" type="button" data-mail="work" data-kind="d.sheet" data-id="' + w.id + '">' + esc(t('d.sheet')) + '</button>';
 
+    // 권리 요약: 허락한(또는 협의 중인) 지역과 매체
+    var terrs = {}, okR = [], talkR = [];
+    w.rights.forEach(function (r) {
+      var any = false, talk = false;
+      Object.keys(r.t).forEach(function (k) { if (r.t[k] === 'ok' || r.t[k] === 'talk') { terrs[k] = 1; any = any || r.t[k] === 'ok'; talk = talk || r.t[k] === 'talk'; } });
+      if (any) okR.push(r.r); else if (talk) talkR.push(r.r);
+    });
+    var terrText = terrs.world ? o('terr', 'world') : Object.keys(terrs).map(function (k) { return o('terr', k); }).join(', ');
+    var rinfo = [
+      ['dd.terr', terrText || '-'],
+      ['dd.formats', okR.map(oShort).join(', ') || '-'],
+      ['dd.type', t('dd.typev')],
+      ['sp.release', t(w.line === 'sale' ? 'rel.sale' : 'rel.open')],
+      ['sp.runtime', runtimeText(w)]
+    ].map(function (r) { return '<div><dt>' + esc(t(r[0])) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
+    var avail = okR.map(function (k) { return '<li class="y">' + esc(o('right', k)) + '</li>'; }).join('') +
+      talkR.map(function (k) { return '<li class="t">' + esc(o('right', k)) + ' · ' + esc(o('rstat', 'talk')) + '</li>'; }).join('');
+    var specs2 = '<tr><th scope="row">' + esc(t('d.director')) + '</th><td>' + esc(pick(w.dir)) + '</td></tr>' + specs;
+    var tabs = [['d-ov', 'dd.tab1'], ['d-info', 'dd.tab2'], ['d-rights', 'dd.tab3']].map(function (x, i) {
+      return '<button type="button" data-jump="' + x[0] + '" aria-current="' + (i === 0) + '">' + esc(t(x[1])) + '</button>';
+    }).join('');
+
     box.innerHTML =
-      '<a class="back" href="#works">' + esc(t('d.back')) + '</a>' +
-      '<div class="dtop">' +
-        '<span class="poster"><img src="assets/posters/' + w.id + '.jpg" alt="' + esc(pick(w.title)) + '" width="360" height="540"><span class="pt"><span class="ex">' + esc(t('card.ex')) + '</span></span>' + statusBadge(w) + '</span>' +
-        '<div>' +
-          '<div class="dtags"><span class="ln">' + esc(o('line', w.line)) + '</span><span class="ln">' + esc(o('form', w.form)) + '</span><span class="ln">' + esc(o('ai', w.ai)) + '</span>' + (isNew(w) ? '<span class="nw">' + esc(t('card.new')) + '</span>' : '') + '</div>' +
-          '<h1>' + esc(pick(w.title)) + '</h1>' +
-          '<p class="dsub">' + esc(other) + '</p>' +
-          '<p class="dmeta">' + esc(runtimeText(w)) + ' · ' + w.year + ' · ' + esc(pick(w.genre)) + ' · ' + esc(o('age', w.age)) + '</p>' +
-          '<p class="dlog">' + esc(pick(w.log)) + '</p>' +
-          '<p class="ddir"><b>' + esc(t('d.director')) + '</b>' + esc(pick(w.dir)) + ' · ' + esc(pick(w.bio)) + '</p>' +
-          '<div class="kpis">' + kpis + '</div>' +
-          '<div class="cta">' + ctBtns + '</div>' +
-          '<p class="notice">' + esc(t('d.sample')) + '</p>' +
+      '<section class="dhero"><span class="bgi" style="background-image:url(assets/stills/' + w.id + '-1.jpg)" aria-hidden="true"></span>' +
+        '<div class="wrap">' +
+          '<a class="back" href="#works">' + esc(t('d.back')) + '</a>' +
+          '<div class="dh-grid">' +
+            '<span class="poster"><img src="assets/posters/' + w.id + '.jpg" alt="' + esc(pick(w.title)) + '" width="360" height="540"><span class="pt"><span class="ex">' + esc(t('card.ex')) + '</span></span>' + statusBadge(w) + '</span>' +
+            '<div class="dh-info">' +
+              '<div class="dtags"><span class="ln hi">' + esc(o('form', w.form)) + '</span><span class="ln">' + esc(o('line', w.line)) + '</span><span class="ln">' + esc(o('ai', w.ai)) + '</span>' + (isNew(w) ? '<span class="nw">' + esc(t('card.new')) + '</span>' : '') + '</div>' +
+              '<h1>' + esc(pick(w.title)) + '</h1>' +
+              '<p class="dsub">' + esc(other) + '</p>' +
+              '<p class="dmeta"><span>' + w.year + '</span><span>' + esc(pick(w.genre)) + '</span><span>' + esc(runtimeText(w)) + '</span><span>' + esc(o('age', w.age)) + '</span></p>' +
+              '<p class="dlog">' + esc(pick(w.log)) + '</p>' +
+              '<div class="cta">' +
+                '<button class="btn brand" type="button" data-mail="work" data-kind="d.trailerreq" data-id="' + w.id + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>' + esc(t('d.trailerreq')) + '</button>' +
+                '<button class="btn line" type="button" data-mail="work" data-kind="d.sheet" data-id="' + w.id + '">' + esc(t('d.sheet')) + '</button>' +
+              '</div>' +
+              '<p class="notice">' + esc(t('d.sample')) + '</p>' +
+            '</div>' +
+            '<aside class="rinfo"><h2>' + esc(t('dd.rinfo')) + '</h2><dl>' + rinfo + '</dl>' +
+              '<button class="btn brand" type="button" data-mail="work" data-kind="d.mail" data-id="' + w.id + '">' + esc(t('dd.inq')) + '</button>' +
+              '<button class="btn line" type="button" data-mail="work" data-kind="d.screener" data-id="' + w.id + '">' + esc(t('d.screener')) + '</button></aside>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+      '<nav class="dtabs" aria-label="' + esc(pick(w.title)) + '"><div class="wrap">' + tabs + '</div></nav>' +
+      '<div class="wrap dbody">' +
+        '<section class="dsec ov" id="d-ov">' +
+          '<div><h2>' + esc(t('d.synopsis')) + '</h2><p class="syn">' + esc(pick(w.syn)) + '</p></div>' +
+          '<button type="button" class="ovimg" data-still="1" aria-label="' + esc(t('d.zoom') + ' 2 / 3') + '"><img src="assets/stills/' + w.id + '-2.jpg" alt="" width="720" height="405"></button>' +
+        '</section>' +
+        '<div class="d3" id="d-info">' +
+          '<section class="dsec"><h2>' + esc(t('dd.tab2')) + '</h2><table class="specs"><tbody>' + specs2 + '</tbody></table></section>' +
+          '<section class="dsec"><h2>' + esc(t('dd.about')) + '</h2>' +
+            '<p class="ddir"><b>' + esc(t('d.director')) + '</b>' + esc(pick(w.dir)) + ' · ' + esc(pick(w.bio)) + '</p>' +
+            '<div class="kpis">' + kpis + '</div>' +
+            '<h3 class="h3s">' + esc(t('d.awards')) + '</h3>' + awards +
+            '<h3 class="h3s">' + esc(t('d.quotes')) + '</h3><ul class="quotes">' + quotes + '</ul>' +
+          '</section>' +
+          '<aside class="dsec"><div class="availbox"><h2>' + esc(t('dd.avail')) + '</h2><ul class="avail">' + avail + '</ul>' +
+            '<button class="btn brand" type="button" data-mail="work" data-kind="d.mail" data-id="' + w.id + '">' + esc(t('dd.inq')) + ' →</button>' +
+            '<p class="to">' + esc(t('m.to')) + ': <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></p></div></aside>' +
+        '</div>' +
+        '<section class="dsec"><h2>' + esc(t('d.stills')) + '</h2><div class="gal"><div class="gal-track" id="galTrack">' + stills + '</div>' +
+          '<div class="gal-nav"><button type="button" data-gal="-1" aria-label="' + esc(t('d.prev')) + '">‹</button><button type="button" data-gal="1" aria-label="' + esc(t('d.next')) + '">›</button></div></div></section>' +
+        '<div class="dgrid" id="d-rights">' +
+          '<section class="dsec"><h2>' + esc(t('d.rights')) + '</h2><div class="tbl"><table class="stack rtable"><thead><tr><th scope="col">' + esc(t('d.rh1')) + '</th><th scope="col">' + esc(t('d.rh2')) + '</th><th scope="col">' + esc(t('d.rh3')) + '</th></tr></thead><tbody>' + rrows.join('') + '</tbody></table></div>' +
+            '<p class="note">' + esc(t('d.excl')) + ' ' + esc(t('d.rnote')) + '</p></section>' +
+          '<section class="dsec"><h2>' + esc(t('d.materials')) + '</h2><ul class="mat">' + mats + '</ul></section>' +
         '</div>' +
       '</div>' +
-      '<div class="dgrid">' +
-        '<div>' +
-          '<section class="dsec"><h2>' + esc(t('d.synopsis')) + '</h2><p class="syn">' + esc(pick(w.syn)) + '</p></section>' +
-          '<section class="dsec"><h2>' + esc(t('d.quotes')) + '</h2><ul class="quotes">' + quotes + '</ul></section>' +
-        '</div>' +
-        '<section class="dsec"><h2>' + esc(t('d.awards')) + '</h2>' + awards + '</section>' +
-      '</div>' +
-      '<section class="dsec"><h2>' + esc(t('d.stills')) + '</h2><div class="gal"><div class="gal-track" id="galTrack">' + stills + '</div>' +
-        '<div class="gal-nav"><button type="button" data-gal="-1" aria-label="' + esc(t('d.prev')) + '">‹</button><button type="button" data-gal="1" aria-label="' + esc(t('d.next')) + '">›</button></div></div></section>' +
-      '<section class="dsec"><h2>' + esc(t('d.trailer')) + '</h2><div class="trailer"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><p>' + esc(t('d.trailert')) + '</p>' +
-        '<button class="btn line" type="button" data-mail="work" data-kind="d.trailerreq" data-id="' + w.id + '">' + esc(t('d.trailerreq')) + '</button></div></section>' +
-      '<div class="dgrid">' +
-        '<section class="dsec"><h2>' + esc(t('d.rights')) + '</h2><div class="tbl"><table class="stack rtable"><thead><tr><th scope="col">' + esc(t('d.rh1')) + '</th><th scope="col">' + esc(t('d.rh2')) + '</th><th scope="col">' + esc(t('d.rh3')) + '</th></tr></thead><tbody>' + rrows.join('') + '</tbody></table></div>' +
-          '<p class="note">' + esc(t('d.excl')) + ' ' + esc(t('d.rnote')) + '</p></section>' +
-        '<section class="dsec"><h2>' + esc(t('d.specs')) + '</h2><table class="specs"><tbody>' + specs + '</tbody></table></section>' +
-      '</div>' +
-      '<div class="dgrid">' +
-        '<section class="dsec"><h2>' + esc(t('d.materials')) + '</h2><ul class="mat">' + mats + '</ul></section>' +
-        '<section class="dsec"><div class="ctbox sticky-ct"><h2>' + esc(t('d.ct')) + '</h2><p>' + esc(t('d.ctt')) + '</p><div class="cta">' + ctBtns + '</div>' +
-          '<p class="to">' + esc(t('m.to')) + ': <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></p></div></section>' +
-      '</div>';
+      '<section class="dband"><div class="wrap"><div><h2>' + esc(t('dd.band')) + '</h2><p>' + esc(t('dd.bandt')) + '</p></div>' +
+        '<div class="cta"><button class="btn brand" type="button" data-mail="work" data-kind="d.mail" data-id="' + w.id + '">' + esc(t('dd.inq')) + '</button><a class="btn line" href="#contact" data-type="rights">' + esc(t('buy.form')) + '</a></div></div></section>';
     document.title = pick(w.title) + ' | ' + t('brand');
   }
 
@@ -391,10 +463,17 @@
     if ((el = e.target.closest('[data-type]'))) {
       var v = el.getAttribute('data-type');
       var r = $('input[name="type"][value="' + v + '"]'); if (r) r.checked = true;
-      if (location.hash === '#contact') { e.preventDefault(); scrollTo(0, 0); $('#f-name').focus(); }
+      if (location.hash === '#contact') { e.preventDefault(); var c = $('#contact'); if (c) c.scrollIntoView(); $('#f-name').focus(); }
       return;
     }
     if ((el = e.target.closest('[data-status]'))) { S.status = el.getAttribute('data-status'); renderWorks(); return; }
+    if ((el = e.target.closest('[data-form]'))) { S.form = el.getAttribute('data-form'); renderWorks(); return; }
+    if ((el = e.target.closest('[data-fq]'))) { FQ = el.getAttribute('data-fq'); renderFaq(); return; }
+    if ((el = e.target.closest('[data-jump]'))) {
+      var tg = document.getElementById(el.getAttribute('data-jump')); if (tg) tg.scrollIntoView({ behavior: 'smooth' });
+      $$('[data-jump]').forEach(function (b) { b.setAttribute('aria-current', String(b === el)); });
+      return;
+    }
     if ((el = e.target.closest('[data-reset]')) || e.target.closest('#fReset')) { resetFilters(); return; }
     if ((el = e.target.closest('[data-still]'))) { showStill(+el.getAttribute('data-still')); openDialog(lb); return; }
     if ((el = e.target.closest('[data-gal]'))) {
@@ -404,10 +483,10 @@
   });
   function resetFilters() {
     S.q = ''; S.status = 'all'; S.line = ''; S.form = ''; S.right = ''; S.terr = ''; S.sort = 'newest';
-    $('#q').value = ''; $('#fLine').value = ''; $('#fForm').value = ''; $('#fRight').value = ''; $('#fTerr').value = ''; $('#fSort').value = 'newest';
+    $('#q').value = ''; $('#fLine').value = ''; $('#fRight').value = ''; $('#fTerr').value = ''; $('#fSort').value = 'newest';
     renderWorks();
   }
-  [['#fLine', 'line'], ['#fForm', 'form'], ['#fRight', 'right'], ['#fTerr', 'terr'], ['#fSort', 'sort']].forEach(function (p) {
+  [['#fLine', 'line'], ['#fRight', 'right'], ['#fTerr', 'terr'], ['#fSort', 'sort']].forEach(function (p) {
     $(p[0]).addEventListener('change', function () { S[p[1]] = this.value; renderWorks(); });
   });
   $('#q').addEventListener('input', function () { S.q = this.value.trim(); renderWorks(); });
@@ -419,13 +498,16 @@
 
   /* ---------- 화면 이동 ---------- */
   var curView = null, worksY = 0;
+  var TITLES = { about: 'nav.about', business: 'nav.biz', works: 'nav.works', buyers: 'nav.buyers', support: 'nav.support' };
   function route(fromLang) {
     var h = decodeURIComponent(location.hash.slice(1));
     var view = 'home', anchor = null, wid = null;
-    if (h === 'works') view = 'works';
-    else if (h === 'contact') view = 'contact';
+    if (!h || h === 'home' || h === 'top') view = 'home';
     else if (h.indexOf('work-') === 0) { view = 'work'; wid = h.slice(5); }
-    else if (HOME_ANCHORS.indexOf(h) >= 0) anchor = h;
+    else if (ANCHORS[h] || h === 'buyers') view = h;
+    else {
+      Object.keys(ANCHORS).forEach(function (v) { if (ANCHORS[v].indexOf(h) >= 0) { view = v; anchor = h; } });
+    }
     if (curView === 'works' && view !== 'works' && !fromLang) worksY = scrollY;
     var changed = view !== curView;
     $$('[data-view]').forEach(function (v) { v.hidden = v.getAttribute('data-view') !== view; });
@@ -433,16 +515,16 @@
       var on = a.getAttribute('data-v') === view || (view === 'work' && a.getAttribute('data-v') === 'works');
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    if (view === 'works') { renderWorks(); document.title = t('nav.works') + ' | ' + t('brand'); }
-    else if (view === 'work') renderDetail(wid);
-    else if (view === 'contact') document.title = t('nav.contact') + ' | ' + t('brand');
+    if (view === 'works') renderWorks();
+    if (view === 'work') renderDetail(wid);
+    else if (TITLES[view]) document.title = t(TITLES[view]) + ' | ' + t('brand');
     else document.title = t('doc.title');
     curView = view;
     onScroll();
     if (fromLang) return;
     if (anchor) {
       requestAnimationFrame(function () { var el = document.getElementById(anchor); if (el) el.scrollIntoView(); });
-    } else if (changed) {
+    } else if (changed || view === 'home') {
       if (view === 'works' && worksY) { var y = worksY; requestAnimationFrame(function () { scrollTo(0, y); }); }
       else scrollTo(0, 0);
       if (view !== 'home') { var m = $('#main'); try { m.focus({ preventScroll: true }); } catch (e) {} }
@@ -451,16 +533,17 @@
   window.addEventListener('hashchange', function () { route(false); });
 
   /* ---------- 머리글, 목차 표시 ---------- */
-  var top = $('#top'), subLinks = $$('.subnav a');
+  var top = $('#top');
   function onScroll() {
-    top.classList.toggle('solid', curView !== 'home' || scrollY > 20);
-    if (curView !== 'home') return;
-    var y = scrollY + 200, cur = null;
-    subLinks.forEach(function (a) { var s = document.getElementById(a.getAttribute('href').slice(1)); if (s && s.offsetTop <= y) cur = a; });
-    subLinks.forEach(function (a) { a.classList.toggle('on', a === cur); });
+    top.classList.toggle('solid', !(curView === 'home' || curView === 'work') || scrollY > 20);
+    var box = $('[data-view="' + curView + '"] .subnav');
+    if (!box) return;
+    var links = $$('a', box), y = scrollY + 200, cur = null;
+    links.forEach(function (a) { var el = document.getElementById(a.getAttribute('href').slice(1)); if (el && el.offsetTop <= y) cur = a; });
+    links.forEach(function (a) { a.classList.toggle('on', a === cur); });
     if (cur) {
-      var p = cur.parentNode; var l = cur.offsetLeft - p.clientWidth / 2 + cur.clientWidth / 2;
-      if (Math.abs(p.scrollLeft - l) > 40) p.scrollLeft = l;
+      var par = cur.parentNode; var l = cur.offsetLeft - par.clientWidth / 2 + cur.clientWidth / 2;
+      if (Math.abs(par.scrollLeft - l) > 40) par.scrollLeft = l;
     }
   }
   addEventListener('scroll', onScroll, { passive: true });

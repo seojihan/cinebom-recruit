@@ -194,6 +194,36 @@ buy: [
   { t: ['감독 승인과 계약', 'Approval and contract', '監督の承認と契約', '導演同意與簽約'], d: ['조건을 협의하고 감독이 최종 승인하면 씨네봄 명의로 계약합니다.', 'Once terms are agreed and the director approves, Cinebom signs the licence.', '条件を協議し、監督が最終承認するとシネボム名義で契約します。', '條件談妥並經導演最終同意後，以 Cinebom 名義簽約。'] }
 ],
 
+/* 공지사항 (새 글은 맨 위에 더하면 날짜순으로 정렬됩니다). go: 눌렀을 때 갈 곳 */
+notices: [
+  { d: '2026-12-13', c: 'company', go: '#about', t: ['공식 홈페이지를 기업 사이트로 새 단장했습니다', 'Our company website has been redesigned', '公式サイトを企業サイトとしてリニューアルしました', '官方網站已改版為企業網站'] },
+  { d: '2026-12-10', c: 'market', go: '#works', t: ['판권 마켓의 작품은 지금 모두 화면 예시입니다', 'All Rights Market titles are currently samples', 'ライツマーケットの作品は現在すべてサンプルです', '版權市場目前的作品皆為範例'] },
+  { d: '2026-12-08', c: 'company', go: '#about', t: ['사업자등록을 마쳤습니다 (일반과세자)', 'Cinebom is now a registered business', '事業者登録が完了しました（一般課税者）', '已完成營業登記（一般課稅）'] },
+  { d: '2026-11-25', c: 'recruit', go: 'recruit.html', t: ['2기 정식 감독·평론가 모집을 시작합니다', 'Recruiting our second cohort of directors and critics', '第2期公式監督・批評家の募集を開始します', '第二期正式導演與影評人招募開始'] }
+],
+
+/* 자주 묻는 질문 (c: rights · buyers · creators) */
+faq: [
+  { c: 'rights', q: ['권리 범위는 어떻게 나누나요?', 'How are rights divided?', '権利の範囲はどのように分けますか？', '版權範圍如何劃分？'],
+    a: ['권리의 종류(매체)·지역·기간을 작품마다 따로 정합니다. 2차 권리를 한꺼번에 가져가는 조항은 두지 않습니다.', 'Media, territory and term are set separately for each title. We never take secondary rights in a blanket clause.', '権利の種類（媒体）・地域・期間を作品ごとに定めます。二次的権利を一括で取得する条項は設けません。', '權利種類（媒體）、地區與期間逐部訂定，不設一次取得所有衍生權利的條款。'] },
+  { c: 'rights', q: ['씨네봄 상영관에 공개된 작품도 판권을 살 수 있나요?', 'Can I license titles already streaming on Cinebom?', 'シネボム上映館で公開済みの作品もライセンスできますか？', '已在 Cinebom 影院公開的作品也能授權嗎？'],
+    a: ['감독이 동의한 공개작은 판권 문의를 받습니다. 작품 상세의 ‘공개 상태’에서 미공개인지 공개작인지 확인할 수 있습니다.', 'Yes, where the director agrees. Each title page shows its release status, so you can see whether it is unreleased or already public.', '監督が同意した公開作はお問い合わせを受け付けます。作品詳細の「公開状況」で未公開か公開済みかをご確認いただけます。', '經導演同意的公開作品可接受洽詢。作品頁的「公開狀態」會標示是否已公開。'] },
+  { c: 'rights', q: ['독점 계약도 가능한가요?', 'Are exclusive deals possible?', '独占契約もできますか？', '可以簽獨家合約嗎？'],
+    a: ['비독점 계약을 우선하며, 독점은 감독과 협의해 정합니다.', 'Non-exclusive deals come first; exclusivity is agreed with the director.', '非独占契約を優先し、独占は監督と協議して決めます。', '以非獨家合約為主，獨家需與導演協商決定。'] },
+  { c: 'rights', q: ['계약은 누구와 맺나요?', 'Who signs the contract?', '契約は誰と結びますか？', '合約與誰簽訂？'],
+    a: ['조건을 협의하고 감독이 최종 승인하면 씨네봄 명의로 계약합니다.', 'Once terms are agreed and the director approves, Cinebom signs the licence.', '条件を協議し、監督が最終承認するとシネボム名義で契約します。', '條件談妥並經導演最終同意後，以 Cinebom 名義簽約。'] },
+  { c: 'buyers', q: ['시사 링크는 누구에게 보내 주나요?', 'Who can receive a screener?', '試写リンクは誰に送られますか？', '誰能收到試映連結？'],
+    a: ['확인된 구매자와 영화제에만 보내며, 사람마다 다른 링크·비밀번호·기한을 두고 화면에 이름 워터마크를 넣습니다.', 'Only verified buyers and festivals, each with their own link, password and expiry, and a name watermark on screen.', '確認済みのバイヤーと映画祭にのみお送りし、個別のリンク・パスワード・期限を設け、画面に名前の透かしを入れます。', '只寄給確認過的買家與影展，每人有專屬連結、密碼與期限，畫面並加上姓名浮水印。'] },
+  { c: 'buyers', q: ['어떤 언어로 문의할 수 있나요?', 'Which languages can I write in?', 'どの言語で問い合わせできますか？', '可以用哪些語言洽詢？'],
+    a: ['한국어, 영어, 일본어, 중국어로 문의하실 수 있습니다.', 'Korean, English, Japanese or Chinese.', '韓国語、英語、日本語、中国語でお問い合わせいただけます。', '可使用韓文、英文、日文或中文洽詢。'] },
+  { c: 'buyers', q: ['어떤 자료를 받을 수 있나요?', 'What materials are available?', 'どのような資料を受け取れますか？', '可以取得哪些資料？'],
+    a: ['작품 소개서와 예고편·스틸·포스터를 드리며, 권리 서류·자막·M&E 같은 납품 자료는 작품 상세의 ‘권리·자료’에서 준비 상태를 확인할 수 있습니다.', 'Sales sheets, trailers, stills and posters. Delivery items such as rights paperwork, subtitles and M&E are listed with their status under “Rights & materials” on each title page.', '作品資料、予告編・スチール・ポスターをお渡しします。権利書類・字幕・M&Eなどの納品資料は、作品詳細の「権利・資料」で準備状況をご確認いただけます。', '提供作品簡介、預告片、劇照與海報；版權文件、字幕、M&E 等交付資料的準備狀態可在作品頁的「版權與資料」查看。'] },
+  { c: 'creators', q: ['작품을 등록하려면 어떻게 하나요?', 'How do I submit my work?', '作品を登録するにはどうすればいいですか？', '如何登錄作品？'],
+    a: ['감독 모집 페이지에서 지원서를 내 주세요. 2기 정식 감독을 상시 모집하고 있습니다.', 'Apply on the Directors page. We recruit our second cohort year-round.', '監督募集ページから応募してください。第2期公式監督を随時募集しています。', '請在導演招募頁面提交申請，第二期正式導演常態招募中。'] },
+  { c: 'creators', q: ['저작권은 누구에게 있나요?', 'Who owns the copyright?', '著作権は誰にありますか？', '著作權屬於誰？'],
+    a: ['저작권은 감독에게 있습니다. 씨네봄은 계약으로 허락받은 범위 안에서만 작품을 쓰며, 작품을 AI 학습에 쓰지 않습니다.', 'The director does. Cinebom uses a work only as far as the contract allows, and never for AI training.', '著作権は監督にあります。シネボムは契約で許諾された範囲でのみ作品を利用し、AIの学習には使いません。', '著作權屬於導演。Cinebom 只在合約授權範圍內使用作品，也不會用於 AI 訓練。'] }
+],
+
 /* 문의 종류 */
 ctypes: [
   { v: 'rights', t: ['판권 구매', 'Licensing', 'ライツ購入', '版權購買'] },
