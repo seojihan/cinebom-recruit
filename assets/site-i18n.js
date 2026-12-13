@@ -250,6 +250,7 @@ window.CB_T = {
   'ft.b.ceo': ['대표자', 'Representative', '代表者', '負責人'],
   'ft.b.no': ['사업자등록번호', 'Business registration no.', '事業者登録番号', '營業登記號碼'],
   'ft.b.addr': ['사업장 주소', 'Business address', '事業所住所', '營業地址'],
+  'ft.b.tel': ['전화번호', 'Phone', '電話番号', '電話'],
   'ft.b.mail': ['이메일', 'Email', 'メール', '電子郵件'],
   'ft.b.host': ['호스팅 제공자', 'Hosting provider', 'ホスティング提供者', '主機服務提供者'],
   'ft.b.pm': ['개인정보 보호책임자', 'Privacy officer', '個人情報保護責任者', '個人資料保護負責人'],
