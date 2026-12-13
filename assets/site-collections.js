@@ -1,0 +1,148 @@
+/* 테마별 기획전 (판권 마켓) · 2026-12-13
+   순서: [한국어, English, 日本語, 繁體中文]
+   works: 포함 작품 id (site-data.js 의 works). 판권 현황은 각 작품의 rights 에서 계산합니다.
+   지금 기획전과 작품은 모두 화면 예시입니다. */
+window.CB_C = {
+t: {
+  'mk.seg1': ['개별 작품', 'Individual titles', '個別作品', '單部作品'],
+  'mk.seg1d': ['영화·시리즈 한 편씩 권리를 확인하고 문의합니다', 'Check and license films and series one by one', '映画・シリーズを1本ずつ権利確認してお問い合わせ', '逐部確認電影與影集版權並洽詢'],
+  'mk.seg2': ['테마별 기획전', 'Themed collections', 'テーマ別企画展', '主題策展'],
+  'mk.seg2d': ['주제별로 묶은 단편 패키지를 한 번에 문의합니다', 'License themed packages of shorts in one deal', 'テーマ別の短編パッケージを一括でお問い合わせ', '一次洽詢依主題組成的短片套組'],
+  'mk.areas': ['판권 마켓 영역', 'Rights Market sections', 'ライツマーケットの区分', '版權市場分區'],
+
+  'cl.t': ['테마별 기획전', 'Themed Collections', 'テーマ別企画展', '主題策展'],
+  'cl.lead': ['짧은 독립영화를 주제와 장르에 따라 묶은 콘텐츠 패키지입니다. 해외 OTT, 방송사, 배급사에 기획전 단위로 공급합니다.', 'Content packages that group Korean independent shorts by theme and genre, supplied to OTT platforms, broadcasters and distributors as one collection.', '韓国のインディー短編をテーマやジャンルごとにまとめたコンテンツパッケージです。海外のOTT、放送局、配給会社に企画展単位で提供します。', '依主題與類型集結韓國獨立短片的內容套組，以策展為單位供應給海外 OTT、電視台與發行商。'],
+  'cl.k': ['기획전 목록', 'Collections', '企画展一覧', '策展列表'],
+  'cl.h': ['씨네봄이 구성한 기획전', 'Curated by Cinebom', 'シネボムが編成した企画展', 'Cinebom 策展片單'],
+  'cl.notice': ['기획전과 포함 작품은 모두 화면 예시입니다. 정식 감독 작품이 정해지면 실제 기획전으로 바뀝니다.', 'All collections and titles shown are samples. They will be replaced with real collections once our first official directors’ works are confirmed.', '企画展と収録作品はすべて画面サンプルです。公式監督の作品が決まり次第、実際の企画展に差し替えます。', '策展與收錄作品皆為畫面範例，正式導演作品確定後將換成實際策展。'],
+  'cl.label': ['CINEBOM COLLECTION', 'CINEBOM COLLECTION', 'CINEBOM COLLECTION', 'CINEBOM COLLECTION'],
+  'cl.badge': ['테마 기획전', 'Themed collection', 'テーマ企画展', '主題策展'],
+  'cl.films': ['{n}편', '{n} titles', '{n}作品', '{n} 部'],
+  'cl.filmsen': ['{n} FILMS', '{n} FILMS', '{n} FILMS', '{n} FILMS'],
+  'cl.total': ['총 {n}분', '{n} min in total', '計{n}分', '共 {n} 分鐘'],
+  'cl.view': ['기획전 보기', 'View collection', '企画展を見る', '查看策展'],
+  'cl.inq': ['패키지 판권 문의', 'Package licensing inquiry', 'パッケージのライツお問い合わせ', '套組版權洽詢'],
+  'cl.sheet': ['기획전 소개서 요청', 'Request the collection deck', '企画展資料を依頼', '索取策展簡介'],
+  'cl.pi': ['패키지 판권 정보', 'Package rights', 'パッケージのライツ情報', '套組版權資訊'],
+  'cl.comp': ['구성', 'Line-up', '構成', '組成'],
+  'cl.runtime': ['총 러닝타임', 'Total running time', '総上映時間', '總片長'],
+  'cl.terr': ['판매 가능 지역', 'Available territories', '販売可能地域', '可授權地區'],
+  'cl.media': ['유통 형태', 'Distribution', '流通形態', '發行形式'],
+  'cl.subs': ['공통 자막', 'Subtitles in every title', '全作品共通の字幕', '全片共通字幕'],
+  'cl.nodlg': ['대사 없는 작품 포함', 'includes a dialogue-free title', '台詞なし作品を含む', '含無對白作品'],
+  'cl.deal': ['계약 방식', 'Deal type', '契約形態', '合約方式'],
+  'cl.dealv': ['패키지 단위 · 비독점 우선 (독점은 협의)', 'Package licence · non-exclusive first (exclusivity negotiable)', 'パッケージ単位・非独占優先（独占は協議）', '以套組授權・非獨家優先（獨家可協商）'],
+  'cl.tab1': ['기획 의도', 'Curatorial note', '企画意図', '策展理念'],
+  'cl.tab2': ['포함 작품', 'Titles', '収録作品', '收錄作品'],
+  'cl.tab3': ['판권 현황', 'Rights', 'ライツ状況', '版權狀況'],
+  'cl.tab4': ['맞춤 구성', 'Custom line-up', 'カスタム構成', '客製組合'],
+  'cl.crit': ['선정 기준', 'Selection criteria', '選定基準', '選片標準'],
+  'cl.kw': ['키워드', 'Keywords', 'キーワード', '關鍵字'],
+  'cl.list': ['포함된 작품 목록', 'Titles in this collection', '収録作品一覧', '收錄作品列表'],
+  'cl.open': ['작품 상세', 'Title page', '作品詳細', '作品頁面'],
+  'cl.avail': ['판매 가능 지역 및 유통 형태', 'Territories and distribution', '販売可能地域と流通形態', '可授權地區與發行形式'],
+  'cl.availd': ['포함 작품이 모두 허락한 범위가 패키지 조건의 기본이 됩니다. 일부 작품만 가능한 형태는 작품을 빼거나 바꿔 구성할 수 있습니다.', 'The package starts from the rights every title allows. Where only some titles are available, we can drop or swap titles.', '収録作品すべてが許諾した範囲がパッケージ条件の基本です。一部の作品のみ可能な形態は、作品を外すか入れ替えて構成できます。', '套組條件以所有收錄作品皆授權的範圍為基礎；僅部分作品可授權的形式，可抽換作品重新組合。'],
+  'cl.h.all': ['전 작품 가능', 'All titles', '全作品可能', '全片可授權'],
+  'cl.h.some': ['일부 작품만 가능', 'Some titles only', '一部作品のみ可能', '僅部分作品'],
+  'cl.matrix': ['작품별 판권 현황', 'Rights by title', '作品別ライツ状況', '各作品版權狀況'],
+  'cl.matrixd': ['칸마다 그 작품이 허락한 지역입니다. 초록은 허락함, 노랑은 협의 중, 회색은 이미 계약됐거나 허락하지 않은 권리입니다.', 'Each cell lists the territories that title allows. Green: available. Yellow: in talks. Grey: already licensed or not available.', '各セルはその作品が許諾した地域です。緑は許諾済み、黄色は交渉中、グレーは契約済みまたは許諾なしの権利です。', '每格列出該作品授權的地區。綠色為已授權，黃色為洽談中，灰色為已售出或不授權。'],
+  'cl.title': ['작품', 'Title', '作品', '作品'],
+  'cl.nn': ['{n}/{m}편', '{n} of {m}', '{n}/{m}作品', '{n}/{m} 部'],
+  'cl.dash': ['—', '—', '—', '—'],
+  'cl.others': ['다른 기획전', 'More collections', 'ほかの企画展', '其他策展'],
+  'cl.sample': ['이 기획전과 포함 작품, 판권 현황은 화면 예시입니다.', 'This collection, its titles and rights are samples.', 'この企画展と収録作品、ライツ状況は画面サンプルです。', '本策展、收錄作品與版權狀況皆為畫面範例。'],
+  'cl.notfound': ['기획전을 찾을 수 없습니다', 'Collection not found', '企画展が見つかりません', '找不到這個策展'],
+  'cl.back': ['← 테마별 기획전', '← Themed collections', '← テーマ別企画展', '← 主題策展'],
+  'cl.flow.k': ['기획전 거래 방식', 'How collection deals work', '企画展の取引方法', '策展交易方式'],
+  'cl.flow.h': ['한 번의 문의로 여러 작품을 함께', 'Several titles, one inquiry', '一度のお問い合わせで複数の作品を', '一次洽詢，多部作品'],
+  'cl.s1': ['기획전 고르기', 'Pick a collection', '企画展を選ぶ', '挑選策展'],
+  'cl.s1d': ['기획전과 포함 작품, 작품별 판권 현황을 확인합니다.', 'Review the collection, its titles and the rights for each.', '企画展と収録作品、作品別のライツ状況を確認します。', '確認策展、收錄作品與各作品版權狀況。'],
+  'cl.s2': ['패키지 문의', 'Send an inquiry', 'パッケージのお問い合わせ', '洽詢套組'],
+  'cl.s2d': ['원하는 지역, 매체, 기간을 적어 메일로 문의합니다.', 'Email us with the territories, media and term you need.', '希望の地域・媒体・期間を記入してメールでお問い合わせください。', '來信告知所需地區、媒體與期間。'],
+  'cl.s3': ['구성 조정과 시사', 'Adjust and screen', '構成の調整と試写', '調整組合與試映'],
+  'cl.s3d': ['작품을 빼거나 바꿔 구성을 맞추고, 확인된 구매자에게 시사 링크를 보냅니다.', 'We drop or swap titles to fit, and send screeners to verified buyers.', '作品の入れ替えで構成を合わせ、確認済みのバイヤーに試写リンクをお送りします。', '抽換作品調整組合，並寄送試映連結給確認過的買家。'],
+  'cl.s4': ['감독 승인과 계약', 'Approval and contract', '監督の承認と契約', '導演同意與簽約'],
+  'cl.s4d': ['포함된 작품마다 감독이 최종 승인하면 씨네봄 명의로 계약합니다.', 'Once each director gives final approval, Cinebom signs the licence.', '収録作品ごとに監督が最終承認すると、シネボム名義で契約します。', '每部收錄作品經導演最終同意後，以 Cinebom 名義簽約。'],
+  'cl.cr2': ['평론가 심사에서 평균 3.5점 이상을 받은 작품', 'Rated 3.5 or higher on average by Cinebom critics', '批評家審査で平均3.5点以上を得た作品', '影評人審查平均 3.5 分以上'],
+  'cl.cr3': ['영어 자막이 있거나 대사 없이 볼 수 있는 작품', 'English subtitles ready, or no dialogue needed', '英語字幕があるか、台詞なしで鑑賞できる作品', '已有英文字幕，或無需對白即可觀看'],
+  'cl.cr4': ['권리 관계 서류와 음악 권리를 확인한 작품', 'Chain of title and music rights checked', '権利関係書類と音楽の権利を確認済みの作品', '已確認權利文件與音樂版權'],
+  'cl.cr5': ['감독이 판권 판매와 기획전 구성에 동의한 작품', 'The director has agreed to rights sales and to inclusion in collections', '監督がライツ販売と企画展への収録に同意した作品', '導演已同意版權銷售與納入策展'],
+  'cl.miss': ['원하는 테마의 기획전이 없나요? 요청하시면 새로 구성해 제안합니다.', 'Don’t see the theme you need? Ask us and we’ll build one for you.', 'ご希望のテーマの企画展がありませんか。ご依頼いただければ新しく構成してご提案します。', '沒有您想要的主題嗎？提出需求，我們將重新組合提案。'],
+  'cu.mini2': ['테마별로 묶은 기획전 패키지도 있습니다. 원하는 작품과 테마를 말씀해 주시면 맞춤형 기획전을 제안합니다.', 'We also offer themed collection packages. Tell us the films and themes you want, and we’ll propose a custom collection.', 'テーマ別の企画展パッケージもご用意しています。ご希望の作品とテーマをお聞かせいただければ、カスタム企画展をご提案します。', '我們也提供主題策展套組。告訴我們您想要的作品與主題，我們將提案客製策展。'],
+  'cl.go': ['테마별 기획전 보기', 'See themed collections', 'テーマ別企画展を見る', '查看主題策展'],
+
+  'cu.k': ['맞춤형 기획전', 'Custom collections', 'カスタム企画展', '客製策展'],
+  'cu.h': ['원하는 작품과 테마를 말씀해 주세요.<br>씨네봄이 새로운 영화 기획전을 제안합니다.', 'Tell us the films and themes you want.<br>Cinebom will propose a new collection.', 'ご希望の作品とテーマをお聞かせください。<br>シネボムが新しい企画展をご提案します。', '告訴我們您想要的作品與主題，<br>Cinebom 將為您提案全新策展。'],
+  'cu.slogan': ['Your Vision, Our Curation.', 'Your Vision, Our Curation.', 'Your Vision, Our Curation.', 'Your Vision, Our Curation.'],
+  'cu.d': ['씨네봄은 미리 구성한 기획전만 판매하지 않습니다. 해외 OTT, 방송사, 배급사의 요청에 맞춰 특정 영화나 원하는 장르·주제의 작품을 골라 맞춤형 기획전을 구성합니다.', 'Looking for a specific film collection? Cinebom can curate tailored film packages based on your company’s content needs and licensing requirements. Contact us to discuss a customized exhibition.', '特定の作品コレクションをお探しですか。シネボムは、貴社のコンテンツニーズとライセンス条件に合わせて作品パッケージをキュレーションします。カスタム企画展についてお気軽にご相談ください。', '正在尋找特定的電影片單嗎？Cinebom 可依貴公司的內容需求與授權條件，量身策劃電影套組。歡迎與我們洽談客製策展。'],
+  'cu.ex': ['이런 요청을 받습니다', 'Requests we can take on', 'このようなご依頼をお受けします', '我們可以承接的需求'],
+  'cu.p': ['진행 순서', 'How it works', '進め方', '進行方式'],
+  'cu.p1': ['요청', 'Your request', 'ご依頼', '提出需求'],
+  'cu.p1d': ['원하는 테마, 장르, 감독, 지역, 매체를 알려 주세요.', 'Tell us the theme, genre, directors, territories and media you need.', 'ご希望のテーマ・ジャンル・監督・地域・媒体をお知らせください。', '告知所需主題、類型、導演、地區與媒體。'],
+  'cu.p2': ['작품 발굴·선정', 'Discovery and selection', '作品の発掘・選定', '發掘與選片'],
+  'cu.p2d': ['씨네봄이 요청에 맞는 작품을 찾아 고르고 권리 범위를 확인합니다.', 'Cinebom finds and selects matching titles and checks the rights.', 'シネボムがご依頼に合う作品を探して選び、権利範囲を確認します。', 'Cinebom 尋找並挑選符合需求的作品，確認版權範圍。'],
+  'cu.p3': ['기획전 제안', 'Proposal', '企画展のご提案', '策展提案'],
+  'cu.p3d': ['작품 목록과 기획 의도를 담은 제안서를 보내 드립니다.', 'We send a proposal with the line-up and curatorial note.', '作品リストと企画意図をまとめた提案書をお送りします。', '寄送附片單與策展理念的提案書。'],
+  'cu.p4': ['조건 협의', 'Terms', '条件の協議', '協商條件'],
+  'cu.p4d': ['구체적인 구성과 라이선스 조건은 별도 협의로 정합니다.', 'The final line-up and licence terms are agreed separately.', '具体的な構成とライセンス条件は別途協議で決定します。', '具體組合與授權條件另行協商決定。'],
+  'cu.btn': ['맞춤형 기획전 제안 문의', 'Request a Custom Collection', 'カスタム企画展の提案を依頼', '洽詢客製策展提案'],
+  'cu.note': ['※ 맞춤형 기획전은 작품 권리자의 동의, 확보된 라이선스 범위 및 지역별 판매 가능 여부를 확인한 후 진행합니다.', '※ Custom collections go ahead only after we confirm the rights holders’ consent, the licence scope secured and availability in each territory.', '※ カスタム企画展は、作品の権利者の同意、確保済みのライセンス範囲、地域ごとの販売可否を確認したうえで進めます。', '※ 客製策展須先確認作品權利人的同意、已取得的授權範圍與各地區可否銷售後才會進行。'],
+  'cu.mini': ['이 기획전을 바탕으로 작품을 빼거나 더해 맞춤 구성할 수 있습니다. 원하는 테마로 새 기획전을 요청하셔도 됩니다.', 'Use this collection as a starting point: we can remove or add titles, or build a new collection around your theme.', 'この企画展をもとに作品を外したり加えたりしてカスタム構成できます。ご希望のテーマで新しい企画展をご依頼いただくこともできます。', '可以本策展為基礎增減作品客製組合，也可以依您想要的主題提出全新策展需求。'],
+  'cu.more': ['맞춤형 기획전 알아보기', 'About custom collections', 'カスタム企画展について', '了解客製策展'],
+
+  'm.coll': ['기획전', 'Collection', '企画展', '策展'],
+  'm.titles': ['포함 작품', 'Titles', '収録作品', '收錄作品'],
+  'm.need': ['원하는 지역 / 매체 / 기간:', 'Territories / media / term:', '希望の地域／媒体／期間：', '所需地區／媒體／期間：'],
+  'm.cu1': ['원하는 테마·장르:', 'Theme or genre:', 'テーマ・ジャンル：', '主題・類型：'],
+  'm.cu2': ['특정 감독·작품 (있다면):', 'Specific directors or titles (if any):', '特定の監督・作品（あれば）：', '指定導演・作品（如有）：'],
+  'm.cu3': ['원하는 편수·총 러닝타임:', 'Number of titles / total running time:', '希望本数・総上映時間：', '片數・總片長：'],
+  'm.cu4': ['지역 / 매체 / 기간:', 'Territories / media / term:', '地域／媒体／期間：', '地區／媒體／期間：'],
+  'm.cu5': ['희망 일정:', 'Preferred timeline:', '希望スケジュール：', '希望時程：'],
+  'c.colls': ['기획전', 'Collections', '企画展', '策展'],
+  'c.titles': ['개별 작품', 'Individual titles', '個別作品', '單部作品']
+},
+
+/* 맞춤형 기획전 요청 예시 */
+examples: [
+  { tag: ['일본 · OTT', 'Japan · OTT', '日本・OTT', '日本・OTT'], t: ['한국 청춘영화 특별전', 'Korean youth film special', '韓国青春映画特集', '韓國青春電影特輯'], d: ['일본 OTT 사업자가 한국 청춘영화 특별전을 요청하는 경우', 'A Japanese OTT service asks for a Korean youth film special', '日本のOTT事業者が韓国青春映画の特集を依頼する場合', '日本 OTT 業者希望推出韓國青春電影特輯'] },
+  { tag: ['해외 · 방송', 'Overseas · TV', '海外・放送', '海外・電視'], t: ['한국 독립 스릴러 컬렉션', 'Korean indie thriller collection', '韓国インディー・スリラーコレクション', '韓國獨立驚悚片單'], d: ['해외 방송사가 한국 독립 스릴러 영화 컬렉션을 요청하는 경우', 'An overseas broadcaster asks for a collection of Korean independent thrillers', '海外の放送局が韓国インディー・スリラー映画のコレクションを依頼する場合', '海外電視台希望取得韓國獨立驚悚電影片單'] },
+  { tag: ['감독 · 특별전', 'Director · Special', '監督・特集', '導演・特輯'], t: ['감독 특별 기획전', 'Director special', '監督特別企画展', '導演特別策展'], d: ['특정 감독의 작품들로 구성된 특별 기획전을 요청하는 경우', 'A special programme built around one director’s films', '特定の監督の作品で構成した特別企画展を依頼する場合', '以特定導演作品組成的特別策展'] },
+  { tag: ['시즌 · 테마', 'Season · Theme', 'シーズン・テーマ', '季節・主題'], t: ['시즌·문화 테마 패키지', 'Seasonal or cultural package', 'シーズン・文化テーマのパッケージ', '季節・文化主題套組'], d: ['특정 시즌이나 문화적 주제에 맞는 영화 패키지를 요청하는 경우', 'A film package for a particular season or cultural theme', '特定のシーズンや文化的テーマに合わせた作品パッケージを依頼する場合', '配合特定季節或文化主題的電影套組'] }
+],
+
+/* 기획전 (예시) */
+list: [
+  {
+    id: 'summer', name: 'Summer Memories', ac: '#f5b45a', works: ['sea', 'rain', 'theater'],
+    sub: ['여름의 기억', 'Youth, journeys and the summers we remember', '夏の記憶', '夏日記憶'],
+    tag: ['떠나는 계절, 오래 남는 장면들. 청춘과 여행, 추억을 담은 한국 독립 단편 모음.', 'A season of leaving and the scenes that stay. Korean indie shorts about youth, journeys and memory.', '去っていく季節と、心に残る場面。青春と旅、思い出を描いた韓国インディー短編集。', '離開的季節，留在心裡的畫面。描寫青春、旅程與回憶的韓國獨立短片選輯。'],
+    kw: [['여름', 'Summer', '夏', '夏天'], ['청춘', 'Youth', '青春', '青春'], ['여행', 'Journeys', '旅', '旅程'], ['추억', 'Memory', '思い出', '回憶']],
+    focus: ['여름·청춘·여행·추억 가운데 하나 이상이 이야기의 중심인 작품', 'Summer, youth, travel or memory sits at the heart of the story', '夏・青春・旅・思い出のいずれかが物語の中心にある作品', '故事核心圍繞夏天、青春、旅程或回憶'],
+    intent: ['여름은 무언가가 끝나고 새로 시작되는 계절입니다. 이 기획전은 마지막 운항을 앞둔 섬마을 여객선, 졸업 작품을 다시 붙이는 밤, 문을 닫는 동네 극장처럼 한 시절을 떠나보내는 순간을 담은 작품을 모았습니다. 짧은 러닝타임 안에 한국의 계절감과 청춘의 정서를 전할 수 있어 여름 시즌 특집이나 청춘 컬렉션으로 편성하기 좋습니다.', 'Summer is when something ends and something else begins. This collection gathers films about letting a chapter go: an island ferry on its final run, a night spent rebuilding a graduation film, a neighbourhood cinema closing its doors. Each short carries a Korean sense of season and youth, which suits a summer special or a youth-themed slot.', '夏は何かが終わり、新しく始まる季節です。本企画展では、最後の運航を迎える島の連絡船、卒業制作を編集し直す一夜、閉館する町の映画館など、ひとつの時代を見送る瞬間を描いた作品を集めました。短い上映時間で韓国の季節感と青春の情緒を伝えられるため、夏の特集や青春コレクションの編成に向いています。', '夏天是某些事物結束、另一些開始的季節。本次策展收錄告別一段時光的作品：即將最後一次航行的離島渡輪、重新剪輯畢業作品的一夜、即將熄燈的社區戲院。短短的片長就能傳達韓國的季節感與青春情緒，適合排入夏季特輯或青春主題片單。']
+  },
+  {
+    id: 'love', name: 'Stories of Love', ac: '#f472b6', works: ['garden', 'sea', 'glass'],
+    sub: ['사랑의 이야기들', 'Love, parting and finding each other again', '愛の物語', '愛的故事'],
+    tag: ['사랑하는 사람과 장소를 떠나보내고, 다시 만나는 이야기. 사랑과 이별, 재회를 그린 단편 모음.', 'Stories of letting go of the people and places we love, and finding them again. Shorts about love, parting and reunion.', '愛する人や場所を見送り、また出会う物語。愛と別れ、再会を描いた短編集。', '告別所愛的人與地方，又再次相遇的故事。描寫愛、離別與重逢的短片選輯。'],
+    kw: [['사랑', 'Love', '愛', '愛'], ['이별', 'Parting', '別れ', '離別'], ['그리움', 'Longing', '恋しさ', '思念'], ['재회', 'Reunion', '再会', '重逢']],
+    focus: ['사랑·이별·그리움·재회의 감정이 중심인 작품', 'Love, parting, longing or reunion drives the story', '愛・別れ・恋しさ・再会の感情が中心にある作品', '以愛、離別、思念或重逢為核心情感'],
+    intent: ['이 기획전의 사랑은 연인만의 이야기가 아닙니다. 떠난 할머니가 남긴 씨앗, 마지막 배에 오르는 이웃, 유리병에 담긴 누군가의 기억처럼, 사랑하는 대상을 떠나보내고 다시 만나는 순간을 그린 작품을 모았습니다. 대사가 없는 애니메이션과 AI 영상, 실사 드라마를 섞어 언어와 연령에 상관없이 편성할 수 있도록 구성했습니다.', 'Love here is not only about couples. These films follow the moment we let someone or something go and meet it again: seeds left behind by a grandmother, neighbours boarding the last ferry, a memory sealed in a glass bottle. A dialogue-free animation, an AI film and a live-action drama sit side by side, so the collection can be programmed across languages and age groups.', 'この企画展の愛は恋人だけの物語ではありません。亡き祖母が残した種、最後の船に乗る隣人、ガラス瓶に込められた誰かの記憶のように、愛するものを見送り、再び出会う瞬間を描いた作品を集めました。台詞のないアニメーション、AI映像、実写ドラマを組み合わせ、言語や年齢を問わず編成できるようにしました。', '本次策展的愛不只屬於戀人。離世的奶奶留下的種子、登上最後一班船的鄰居、封在玻璃瓶裡的某段記憶，我們收錄了告別所愛、又再次相遇的片刻。無對白動畫、AI 影像與真人劇情片並列，不分語言與年齡都能排片。']
+  },
+  {
+    id: 'dark', name: 'Beyond the Darkness', ac: '#60a5fa', works: ['city', 'glass', 'rain'],
+    sub: ['어둠 너머', 'Thrillers, mysteries and long nights', '闇の向こう', '黑暗彼端'],
+    tag: ['한밤의 배달 경로, 기억을 파는 도시, 마감 전날의 편집실. 스릴러와 미스터리, 심리적 긴장을 담은 작품 모음.', 'A midnight delivery route, a city that sells memories, an editing room the night before a deadline. Thrillers, mysteries and slow-burning tension.', '真夜中の配達ルート、記憶を売る街、締め切り前夜の編集室。スリラー、ミステリー、心理的な緊張を描いた作品集。', '深夜的送貨路線、販賣記憶的城市、截止前夜的剪輯室。收錄驚悚、懸疑與心理張力的作品。'],
+    kw: [['스릴러', 'Thriller', 'スリラー', '驚悚'], ['미스터리', 'Mystery', 'ミステリー', '懸疑'], ['밤', 'Night', '夜', '夜晚'], ['긴장', 'Tension', '緊張', '張力']],
+    focus: ['스릴러·미스터리·심리적 긴장이 중심인 작품', 'Thriller, mystery or psychological tension drives the story', 'スリラー・ミステリー・心理的緊張が中心にある作品', '以驚悚、懸疑或心理張力為核心'],
+    intent: ['이 기획전은 하룻밤 사이에 벌어지는 이야기를 모았습니다. 6화짜리 스릴러 시리즈를 중심에 두고, 기억을 사고파는 근미래 SF와 마감 전날 밤의 심리극을 더해 장르 팬을 위한 심야 편성이나 몰아 보기 기획에 맞췄습니다. 시리즈와 단편을 함께 구성해 회차 편성과 단편 특집 모두에 쓸 수 있습니다.', 'Every story here unfolds over a single night. A six-episode thriller series anchors the collection, joined by a near-future SF short about trading memories and a psychological drama set the night before a deadline. Built for late-night genre slots or binge programming, it mixes a series with shorts so it works for episodic scheduling and short-film specials alike.', '本企画展はひと晩の間に起きる物語を集めました。全6話のスリラーシリーズを中心に、記憶を売買する近未来SFと締め切り前夜の心理劇を加え、ジャンルファン向けの深夜編成や一気見企画に合わせています。シリーズと短編を組み合わせているため、話数編成と短編特集のどちらにも使えます。', '本次策展收錄發生在一夜之間的故事。以六集驚悚影集為核心，加上買賣記憶的近未來科幻短片與截稿前夜的心理劇，適合類型片深夜時段或追劇企劃。影集與短片並陳，可用於分集排播，也可做成短片特輯。']
+  },
+  {
+    id: 'human', name: 'The Human Stories', ac: '#5eead4', works: ['theater', 'rain', 'garden'],
+    sub: ['사람의 이야기', 'Family, growing up and everyday life', '人の物語', '人的故事'],
+    tag: ['가족, 성장, 일상, 사람 사이. 평범한 하루에서 큰 이야기를 찾아낸 작품 모음.', 'Family, growing up, everyday life and the ties between people. Films that find big stories in ordinary days.', '家族、成長、日常、人と人とのつながり。ありふれた一日から大きな物語を見つけた作品集。', '家庭、成長、日常與人際之間。從平凡的一天裡發現大故事的作品選輯。'],
+    kw: [['가족', 'Family', '家族', '家庭'], ['성장', 'Growing up', '成長', '成長'], ['일상', 'Everyday life', '日常', '日常'], ['관계', 'Relationships', '人間関係', '人際']],
+    focus: ['가족·성장·일상·관계가 중심인 작품', 'Family, growing up, daily life or relationships drive the story', '家族・成長・日常・人間関係が中心にある作品', '以家庭、成長、日常或人際關係為核心'],
+    intent: ['할머니의 옥상 정원을 다시 가꾸는 아이, 밤새 졸업 작품을 다시 붙이며 자라는 학생, 마지막 상영을 함께하는 동네 극장의 단골들. 극적인 사건 대신 사람과 사람 사이의 온기를 담은 작품을 골랐습니다. 다큐멘터리, 애니메이션, 극영화를 함께 묶어 가족 시청 시간대나 교육·공공 상영에 맞췄습니다.', 'A child tending a grandmother’s rooftop garden, a student who grows up over one night of re-editing, regulars gathering for a neighbourhood cinema’s final show. Instead of dramatic twists, these films hold on to the warmth between people. A documentary, an animation and a drama together make the collection a fit for family viewing slots and educational or community screenings.', '祖母の屋上庭園を手入れし直す子ども、卒業制作を一晩で編集し直しながら成長する学生、最後の上映を共にする町の映画館の常連客。劇的な事件ではなく、人と人との温もりを描いた作品を選びました。ドキュメンタリー、アニメーション、劇映画を組み合わせ、ファミリー向けの時間帯や教育・公共上映に合わせています。', '重新照料奶奶屋頂花園的孩子、熬夜重剪畢業作品而長大的學生、陪社區戲院走完最後一場放映的老觀眾。我們選的不是戲劇化的事件，而是人與人之間的溫度。紀錄片、動畫與劇情片並陳，適合闔家觀賞時段，以及教育或公共放映。']
+  }
+]
+};

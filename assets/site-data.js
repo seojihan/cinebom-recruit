@@ -227,6 +227,8 @@ faq: [
 /* 문의 종류 */
 ctypes: [
   { v: 'rights', t: ['판권 구매', 'Licensing', 'ライツ購入', '版權購買'] },
+  { v: 'package', t: ['기획전 패키지', 'Collection package', '企画展パッケージ', '策展套組'] },
+  { v: 'custom', t: ['맞춤형 기획전', 'Custom collection', 'カスタム企画展', '客製策展'] },
   { v: 'screener', t: ['시사 링크 요청', 'Screener request', '試写リンクの依頼', '索取試映連結'] },
   { v: 'festival', t: ['영화제 상영', 'Festival screening', '映画祭での上映', '影展放映'] },
   { v: 'ppl', t: ['PPL·협업', 'Placement and partnerships', 'PPL・協業', '置入與合作'] },

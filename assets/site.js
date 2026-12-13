@@ -3,23 +3,24 @@
    작품 검색·필터, 작품 상세, 자주 묻는 질문, 메일 보내기 창, 상영관 안내 창 */
 (function () {
   'use strict';
-  var T = window.CB_T, D = window.CB_D, N = window.CB_N;
+  var T = window.CB_T, D = window.CB_D, N = window.CB_N, C = window.CB_C;
   Object.keys(D.t).forEach(function (k) { T[k] = D.t[k]; });
   Object.keys(N.t).forEach(function (k) { T[k] = N.t[k]; });
+  Object.keys(C.t).forEach(function (k) { T[k] = C.t[k]; });
 
   var EMAIL = 'cinebom.official@gmail.com';
   var LANGS = ['ko', 'en', 'ja', 'zh'];
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-Hant' };
-  var VIEWS = ['home', 'company', 'business', 'market', 'buyers', 'support'];
+  var VIEWS = ['home', 'company', 'business', 'market', 'collections', 'buyers', 'support'];
   /* 예전 주소(#works, #contact, #about …)도 새 화면으로 보냅니다 */
   var ALIAS = {
     works: ['market'], contact: ['support', 'ask'], ask: ['support', 'ask'], faq: ['support', 'faq'], notice: ['support', 'notice'],
-    deal: ['market', 'deal'], titles: ['market', 'titles'],
+    deal: ['market', 'deal'], titles: ['market', 'titles'], custom: ['collections', 'custom'], packages: ['collections'],
     about: ['company', 'c-about'], principles: ['company', 'c-pr'], status: ['company', 'c-st'], partners: ['company', 'c-pt'],
     flow: ['business', 'b-flow'], revenue: ['business', 'b-rev'], halls: ['business', 'b-ott'], people: ['business', 'b-ott'], scope: ['business', 'b-ott'],
     sites: ['home']
   };
-  var VIEW_TITLE = { company: 'n.company', business: 'n.business', market: 'n.market', buyers: 'n.buyers', support: 'n.support' };
+  var VIEW_TITLE = { company: 'n.company', business: 'n.business', market: 'n.market', collections: 'cl.t', buyers: 'n.buyers', support: 'n.support' };
   var L = 0, lang = 'ko';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -122,6 +123,169 @@
       '</span></a>';
   }
 
+  /* ---------- 테마별 기획전 ---------- */
+  var PMEDIA = ['svod', 'avod', 'tvod', 'tv', 'theatrical', 'festival', 'airline', 'edu'];
+  var TERRS = Object.keys(D.opt.terr).filter(function (k) { return k !== 'world'; });
+  function collById(id) { return C.list.filter(function (c) { return c.id === id; })[0]; }
+  function collWorks(c) { return c.works.map(workById).filter(Boolean); }
+  function rs(w, m, k) { var x = w.rights.filter(function (r) { return r.r === m; })[0]; return x ? (x.t[k] || x.t.world || null) : null; }
+  function openTerrs(w, m) { return TERRS.filter(function (k) { return isOpen(rs(w, m, k)); }); }
+  function terrText(list) { if (!list.length) return t('cl.dash'); if (list.length === TERRS.length) return o('terr', 'world'); return list.map(function (k) { return o('terr', k); }).join(', '); }
+  function pkg(c) {
+    var ws = collWorks(c);
+    return PMEDIA.map(function (m) {
+      var all = TERRS.filter(function (k) { return ws.every(function (w) { return isOpen(rs(w, m, k)); }); });
+      var some = TERRS.filter(function (k) { return all.indexOf(k) < 0 && ws.some(function (w) { return isOpen(rs(w, m, k)); }); });
+      var n = ws.filter(function (w) { return openTerrs(w, m).length > 0; }).length;
+      return { m: m, all: all, some: some, n: n, of: ws.length };
+    }).filter(function (p) { return p.n > 0; });
+  }
+  function pkgTerrs(p) { return TERRS.filter(function (k) { return p.some(function (x) { return x.all.indexOf(k) >= 0; }); }); }
+  function pkgMedia(p) { var l = p.filter(function (x) { return x.all.length; }).map(function (x) { return oShort(x.m); }); return l.length ? l.join(', ') : t('cl.dash'); }
+  function totalMin(ws) { return ws.reduce(function (s, w) { return s + runtimeTotal(w); }, 0); }
+  function formsText(ws) {
+    var cnt = {}, order = [];
+    ws.forEach(function (w) { if (!cnt[w.form]) { cnt[w.form] = 0; order.push(w.form); } cnt[w.form]++; });
+    return order.map(function (f) { return o('form', f) + ' ' + cnt[f]; }).join(' · ');
+  }
+  function commonSubs(ws) {
+    var talk = ws.filter(function (w) { return w.langs.indexOf('none') < 0; });
+    var common = talk.length ? talk[0].subs.filter(function (s) { return talk.every(function (w) { return w.subs.indexOf(s) >= 0; }); }) : [];
+    var txt = common.length ? common.map(function (s) { return o('lang', s); }).join(', ') : t('cl.dash');
+    if (talk.length < ws.length) txt += ' (' + t('cl.nodlg') + ')';
+    return txt;
+  }
+  function cellClass(w, m) {
+    var x = w.rights.filter(function (r) { return r.r === m; })[0]; if (!x) return 'none';
+    var st = TERRS.map(function (k) { return rs(w, m, k); });
+    if (st.indexOf('ok') >= 0) return 'ok';
+    if (st.indexOf('talk') >= 0) return 'talk';
+    if (st.indexOf('sold') >= 0) return 'sold';
+    return 'no';
+  }
+  function cposter(c) {
+    var ws = collWorks(c);
+    return '<span class="cposter" style="--ac:' + c.ac + '"><span class="cp-imgs">' + ws.slice(0, 3).map(function (w) {
+      return '<img src="assets/posters/' + w.id + '.jpg" alt="" loading="lazy" width="360" height="540">';
+    }).join('') + '</span><span class="cp-tx"><span class="cp-label">' + esc(t('cl.label')) + '</span><span class="cp-name">' + esc(c.name) + '</span><span class="cp-sub">' + esc(pick(c.sub)) + '</span><span class="cp-n">' + esc(t('cl.filmsen', { n: ws.length })) + '</span></span></span>';
+  }
+  function kwChips(c) { return c.kw.map(function (k) { return '<span class="chip">' + esc(pick(k)) + '</span>'; }).join(''); }
+  function collCard(c) {
+    var ws = collWorks(c), p = pkg(c);
+    return '<article class="ccard" style="--ac:' + c.ac + '">' +
+      '<a class="ccard-p" href="#collection-' + c.id + '" tabindex="-1" aria-hidden="true">' + cposter(c) + '</a>' +
+      '<div class="ccard-b">' +
+        '<p class="ccard-meta"><span class="badge">' + esc(t('cl.badge')) + '</span><span class="badge ghost">' + esc(t('card.ex')) + '</span><span>' + esc(t('cl.films', { n: ws.length })) + ' · ' + esc(t('cl.total', { n: totalMin(ws) })) + '</span></p>' +
+        '<h3><a href="#collection-' + c.id + '">' + esc(c.name) + '</a></h3>' +
+        '<p class="ccard-sub">' + esc(pick(c.sub)) + '</p>' +
+        '<p class="ccard-tag">' + esc(pick(c.tag)) + '</p>' +
+        '<p class="kwrow">' + kwChips(c) + '</p>' +
+        '<dl class="ccard-dl"><div><dt>' + esc(t('cl.terr')) + '</dt><dd>' + esc(terrText(pkgTerrs(p))) + '</dd></div><div><dt>' + esc(t('cl.media')) + '</dt><dd>' + esc(pkgMedia(p)) + '</dd></div></dl>' +
+        '<ul class="cthumbs">' + ws.map(function (w) {
+          return '<li><a href="#work-' + w.id + '"><img src="assets/posters/' + w.id + '.jpg" alt="" loading="lazy" width="360" height="540"><span><b>' + esc(pick(w.title)) + '</b><small>' + esc(o('form', w.form)) + ' · ' + esc(runtimeText(w)) + '</small></span></a></li>';
+        }).join('') + '</ul>' +
+        '<div class="cta"><a class="btn line sm" href="#collection-' + c.id + '">' + esc(t('cl.view')) + ' →</a><button class="btn brand sm" type="button" data-mail="coll" data-kind="cl.inq" data-id="' + c.id + '">' + IC_MAIL + '<span>' + esc(t('cl.inq')) + '</span></button></div>' +
+      '</div></article>';
+  }
+  function renderCollection(id) {
+    var c = collById(id), box = $('#cdetail');
+    if (!c) {
+      box.innerHTML = '<section class="sec"><div class="wrap"><a class="link" href="#collections">' + esc(t('cl.back')) + '</a><h1 class="h-serif">' + esc(t('cl.notfound')) + '</h1></div></section>';
+      document.title = t('cl.notfound') + ' | ' + t('brand');
+      return;
+    }
+    var ws = collWorks(c), p = pkg(c), min = totalMin(ws);
+    var info = [
+      ['cl.comp', formsText(ws)], ['cl.runtime', t('cl.total', { n: min })], ['cl.terr', terrText(pkgTerrs(p))],
+      ['cl.media', pkgMedia(p)], ['cl.subs', commonSubs(ws)], ['cl.deal', t('cl.dealv')], ['dt.status', o('status', 'open')]
+    ].map(function (r) { return '<div><dt>' + esc(t(r[0])) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
+    var crit = [pick(c.focus), t('cl.cr2'), t('cl.cr3'), t('cl.cr4'), t('cl.cr5')].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var rows = ws.map(function (w, i) {
+      var open = w.rights.filter(function (r) { return PMEDIA.indexOf(r.r) >= 0; }).map(function (r) {
+        var cl = cellClass(w, r.r); return '<span class="rchip r-' + cl + '"><span class="dotc"></span>' + esc(oShort(r.r)) + '</span>';
+      }).join('');
+      var other = lang === 'ko' ? w.title[1] : w.title[0] === pick(w.title) ? w.title[1] : w.title[0];
+      return '<li class="crow">' +
+        '<span class="crow-n">0' + (i + 1) + '</span>' +
+        '<a class="crow-p" href="#work-' + w.id + '" tabindex="-1" aria-hidden="true"><img src="assets/posters/' + w.id + '.jpg" alt="" loading="lazy" width="360" height="540"></a>' +
+        '<div class="crow-b">' +
+          '<p class="crow-t"><a href="#work-' + w.id + '">' + esc(pick(w.title)) + '</a><span class="chkw" title="' + esc(t('mk.checked')) + '">' + CHECK + '<span class="sr">' + esc(t('mk.checked')) + '</span></span><span class="dim">' + esc(other) + '</span></p>' +
+          '<p class="mline">' + esc(o('form', w.form)) + ' · ' + esc(pick(w.genre)) + ' · ' + esc(runtimeText(w)) + ' · ' + esc(langText(w)) + (w.subs.length ? ' · ' + esc(t('mk.subs')) + ' ' + esc(subsText(w)) : '') + '</p>' +
+          '<p class="crow-log">' + esc(pick(w.log)) + '</p>' +
+          '<p class="crow-r">' + open + '</p>' +
+        '</div>' +
+        '<div class="crow-s"><span class="sb s-' + w.status + '">' + esc(o('status', w.status)) + '</span><span class="star">★ ' + w.critic.avg.toFixed(1) + '</span><a class="link" href="#work-' + w.id + '">' + esc(t('cl.open')) + ' →</a></div>' +
+      '</li>';
+    }).join('');
+    var prow = p.map(function (x) {
+      var some = x.some.length || x.n < x.of ? t('cl.nn', { n: x.n, m: x.of }) + (x.some.length ? ' · ' + terrText(x.some) : '') : t('cl.dash');
+      return '<tr><td>' + esc(o('right', x.m)) + '</td><td class="' + (x.all.length ? 'r-ok' : 'r-no') + '"><span class="dotc"></span>' + esc(terrText(x.all)) + '</td><td data-h="' + esc(t('cl.h.some')) + '">' + esc(x.all.length && x.n === x.of && !x.some.length ? t('cl.dash') : some) + '</td></tr>';
+    }).join('');
+    var mhead = PMEDIA.map(function (m) { return '<th scope="col">' + esc(oShort(m)) + '</th>'; }).join('');
+    var mrows = ws.map(function (w) {
+      return '<tr><th scope="row"><a href="#work-' + w.id + '">' + esc(pick(w.title)) + '</a></th>' + PMEDIA.map(function (m) {
+        var cl = cellClass(w, m), txt;
+        if (cl === 'none') txt = t('cl.dash');
+        else if (cl === 'ok' || cl === 'talk') txt = terrText(openTerrs(w, m));
+        else txt = o('rstat', cl);
+        return '<td class="r-' + cl + '"><span class="dotc"></span>' + esc(txt) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    var others = C.list.filter(function (x) { return x.id !== c.id; }).map(function (x) {
+      return '<a class="cmini" href="#collection-' + x.id + '">' + cposter(x) + '<span class="cmini-t"><b>' + esc(x.name) + '</b><small>' + esc(t('cl.films', { n: collWorks(x).length })) + ' · ' + esc(t('cl.total', { n: totalMin(collWorks(x)) })) + '</small></span></a>';
+    }).join('');
+    box.innerHTML =
+      '<section class="dhero chero" style="--ac:' + c.ac + '">' +
+        '<div class="dhero-bg" style="background-image:url(assets/stills/' + ws[0].id + '-1.jpg)" aria-hidden="true"></div>' +
+        '<div class="wrap">' +
+          '<p class="crumb"><a href="#home">' + esc(t('n.home')) + '</a> › <a href="#market">' + esc(t('n.market')) + '</a> › <a href="#collections">' + esc(t('cl.t')) + '</a> › <span>' + esc(c.name) + '</span></p>' +
+          '<div class="dhero-in">' +
+            '<div class="dposter cwrap">' + cposter(c) + '</div>' +
+            '<div class="dmain">' +
+              '<div class="dtags"><span class="badge">' + esc(t('cl.badge')) + '</span><span class="badge ghost">' + esc(t('card.ex')) + '</span>' + '<span class="sb s-open">' + esc(o('status', 'open')) + '</span></div>' +
+              '<h1>' + esc(c.name) + '</h1>' +
+              '<p class="dsub">' + esc(pick(c.sub)) + '</p>' +
+              '<p class="dmeta"><span>' + esc(t('cl.films', { n: ws.length })) + '</span><span>' + esc(t('cl.total', { n: min })) + '</span><span>' + esc(formsText(ws)) + '</span></p>' +
+              '<p class="dlog">' + esc(pick(c.tag)) + '</p>' +
+              '<p class="kwrow">' + kwChips(c) + '</p>' +
+              '<div class="cta"><button class="btn brand" type="button" data-mail="coll" data-kind="cl.inq" data-id="' + c.id + '">' + IC_MAIL + '<span>' + esc(t('cl.inq')) + '</span></button><button class="btn line" type="button" data-mail="coll" data-kind="cl.sheet" data-id="' + c.id + '">' + IC_DOC + '<span>' + esc(t('cl.sheet')) + '</span></button></div>' +
+            '</div>' +
+            '<aside class="rinfo">' +
+              '<h2>' + esc(t('cl.pi')) + '</h2><dl>' + info + '</dl>' +
+              '<button class="btn brand wide" type="button" data-mail="coll" data-kind="cl.inq" data-id="' + c.id + '">' + IC_MAIL + '<span>' + esc(t('cl.inq')) + '</span></button>' +
+              '<button class="btn line wide" type="button" data-mail="custom"><span>' + esc(t('cu.btn')) + '</span></button>' +
+            '</aside>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+      '<nav class="tabs" aria-label="' + esc(c.name) + '"><div class="wrap tabs-in">' +
+        '<a href="#collection-' + c.id + '" data-jump="c-intent">' + esc(t('cl.tab1')) + '</a>' +
+        '<a href="#collection-' + c.id + '" data-jump="c-works">' + esc(t('cl.tab2')) + '</a>' +
+        '<a href="#collection-' + c.id + '" data-jump="c-rights">' + esc(t('cl.tab3')) + '</a>' +
+        '<a href="#collection-' + c.id + '" data-jump="c-custom">' + esc(t('cl.tab4')) + '</a>' +
+      '</div></nav>' +
+      '<section class="sec" id="c-intent"><div class="wrap syn-row top">' +
+        '<div><h2 class="h-serif">' + esc(t('cl.tab1')) + '</h2><p class="syn">' + esc(pick(c.intent)) + '</p><p class="notice"><b>' + esc(t('works.nb')) + '</b><span>' + esc(t('cl.sample')) + '</span></p></div>' +
+        '<aside class="card crit"><h3>' + esc(t('cl.crit')) + '</h3><ul class="ticks">' + crit + '</ul><h3 class="h4">' + esc(t('cl.kw')) + '</h3><p class="kwrow">' + kwChips(c) + '</p></aside>' +
+      '</div></section>' +
+      '<section class="sec alt" id="c-works"><div class="wrap"><h2 class="h-serif sm">' + esc(t('cl.list')) + '</h2><ol class="clist">' + rows + '</ol></div></section>' +
+      '<section class="sec" id="c-rights"><div class="wrap">' +
+        '<h2 class="h-serif sm">' + esc(t('cl.avail')) + '</h2><p class="lead sm">' + esc(t('cl.availd')) + '</p>' +
+        '<div class="tbl"><table class="t stack ptable"><thead><tr><th scope="col">' + esc(t('cl.media')) + '</th><th scope="col">' + esc(t('cl.h.all')) + '</th><th scope="col">' + esc(t('cl.h.some')) + '</th></tr></thead><tbody>' + prow + '</tbody></table></div>' +
+        '<h2 class="h-serif sm mt2">' + esc(t('cl.matrix')) + '</h2><p class="lead sm">' + esc(t('cl.matrixd')) + '</p>' +
+        '<div class="tbl mtx-wrap"><table class="t mtx"><thead><tr><th scope="col">' + esc(t('cl.title')) + '</th>' + mhead + '</tr></thead><tbody>' + mrows + '</tbody></table></div>' +
+        '<p class="note">' + esc(t('d.excl')) + ' ' + esc(t('d.rnote')) + '</p>' +
+      '</div></section>' +
+      '<section class="sec alt" id="c-custom"><div class="wrap cu-box">' +
+        '<div><p class="eyebrow">' + esc(t('cu.k')) + '</p><p class="cu-slogan big">' + esc(t('cu.slogan')) + '</p><p class="lead">' + esc(t('cu.mini')) + '</p><p class="cu-note">' + esc(t('cu.note')) + '</p></div>' +
+        '<div class="cta"><button class="btn brand" type="button" data-mail="custom"><span>' + esc(t('cu.btn')) + '</span></button><a class="btn line" href="#collections" data-jump="custom">' + esc(t('cu.more')) + ' →</a></div>' +
+      '</div></section>' +
+      '<section class="sec"><div class="wrap"><div class="sec-head"><p class="eyebrow">' + esc(t('cl.others')) + '</p><a class="link" href="#collections">' + esc(t('h.all')) + '</a></div><div class="cminis">' + others + '</div></div></section>' +
+      '<section class="band"><div class="wrap band-in"><div><h2 class="h-serif">' + esc(t('dt.band.t')) + '</h2><p>' + esc(t('dt.band.d')) + '</p></div>' +
+        '<a class="btn line" href="#ask" data-type="package" data-work="c:' + esc(c.id) + '">' + esc(t('n.ask')) + ' →</a></div></section>';
+    document.title = c.name + ' | ' + t('cl.t') + ' | ' + t('brand');
+  }
+
   /* ---------- 고정 내용 ---------- */
   var faqCat = 'all';
   function stepList(sel) {
@@ -190,9 +354,13 @@
     }).join('');
     // 관심 작품 (선택을 유지)
     var ws = $('#f-work'), wv = ws.value;
-    ws.innerHTML = '<option value="">' + esc(t('c.nowork')) + '</option>' + D.works.map(function (w) {
+    ws.innerHTML = '<option value="">' + esc(t('c.nowork')) + '</option><optgroup label="' + esc(t('c.colls')) + '">' + C.list.map(function (c) {
+      return '<option value="c:' + c.id + '">' + esc(c.name) + ' (' + esc(t('card.ex')) + ')</option>';
+    }).join('') + '</optgroup><optgroup label="' + esc(t('c.titles')) + '">' + D.works.map(function (w) {
       return '<option value="' + w.id + '">' + esc(pick(w.title)) + ' (' + esc(t('card.ex')) + ')</option>';
-    }).join('');
+    }).join('') + '</optgroup>';
+    $('#collGrid').innerHTML = C.list.map(collCard).join('');
+    $('#cuEx').innerHTML = C.examples.map(function (x) { return '<li><span class="chip">' + esc(pick(x.tag)) + '</span><b>' + esc(pick(x.t)) + '</b><p>' + esc(pick(x.d)) + '</p></li>'; }).join('');
     ws.value = wv;
     // 필터 선택지
     fillSelect('#fLine', [['', t('f.anyline')]].concat(Object.keys(D.opt.line).map(function (k) { return [k, o('line', k)]; })), S.line);
@@ -395,7 +563,7 @@
         '</div>' +
       '</div></section>' +
       '<section class="band"><div class="wrap band-in"><div><h2 class="h-serif">' + esc(t('dt.band.t')) + '</h2><p>' + esc(t('dt.band.d')) + '</p></div>' +
-        '<a class="btn line" href="#ask" data-type="rights">' + esc(t('n.ask')) + ' →</a></div></section>';
+        '<a class="btn line" href="#ask" data-type="rights" data-work="' + esc(w.id) + '">' + esc(t('n.ask')) + ' →</a></div></section>';
     document.title = pick(w.title) + ' | ' + t('brand');
   }
 
@@ -460,6 +628,19 @@
       t('m.hello') + '\n\n' + t('m.work') + ': ' + title + '\n' + t('m.kind') + ': ' + what + '\n\n' + t('m.write') + sig());
   }
 
+  function mailColl(kind, id) {
+    var c = collById(id); if (!c) return;
+    var what = t(kind);
+    openMail(t('m.subj') + ' ' + c.name + ' · ' + what,
+      t('m.hello') + '\n\n' + t('m.coll') + ': ' + c.name + (lang === 'en' ? '' : ' (' + pick(c.sub) + ')') + '\n' +
+      t('m.titles') + ': ' + collWorks(c).map(function (w) { return pick(w.title); }).join(', ') + '\n' +
+      t('m.kind') + ': ' + what + '\n' + t('m.need') + '\n\n' + t('m.write') + sig());
+  }
+  function mailCustom() {
+    openMail(t('m.subj') + ' ' + t('cu.btn'),
+      t('m.hello') + '\n\n' + t('m.kind') + ': ' + t('cu.btn') + '\n\n' + ['m.cu1', 'm.cu2', 'm.cu3', 'm.cu4', 'm.cu5'].map(function (k) { return t(k); }).join('\n') + '\n\n' + t('m.write') + sig());
+  }
+
   /* ---------- 문의 양식 ---------- */
   $('#form').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -475,8 +656,10 @@
     var typeV = typeEl ? typeEl.value : 'etc';
     var typeT = pick(D.ctypes.filter(function (c) { return c.v === typeV; })[0].t);
     var org = $('#f-org').value.trim(), country = $('#f-country').value.trim(), use = $('#f-use').value.trim();
-    var w = workById($('#f-work').value);
+    var fv = $('#f-work').value, fc = fv.indexOf('c:') === 0 ? collById(fv.slice(2)) : null;
+    var w = fc ? null : workById(fv);
     var lines = [t('m.hello'), '', t('c.type') + ': ' + typeT];
+    if (fc) lines.push(t('m.coll') + ': ' + fc.name + ' (' + collWorks(fc).map(function (x) { return pick(x.title); }).join(', ') + ')');
     if (w) lines.push(t('c.work') + ': ' + pick(w.title) + (lang === 'ko' ? '' : ' (' + w.title[0] + ')'));
     if (use) lines.push(t('c.use') + ': ' + use);
     lines.push('', msg, '', t('c.name') + ': ' + name);
@@ -523,12 +706,17 @@
     if ((el = e.target.closest('[data-mail]'))) {
       e.preventDefault();
       var kind = el.getAttribute('data-mail');
-      if (kind === 'work') mailFor(el.getAttribute('data-kind'), el.getAttribute('data-id')); else mailFor('general');
+      if (kind === 'work') mailFor(el.getAttribute('data-kind'), el.getAttribute('data-id'));
+      else if (kind === 'coll') mailColl(el.getAttribute('data-kind'), el.getAttribute('data-id'));
+      else if (kind === 'custom') mailCustom();
+      else mailFor('general');
       return;
     }
     if ((el = e.target.closest('[data-type]'))) {
       var v = el.getAttribute('data-type');
       var r = $('input[name="type"][value="' + v + '"]'); if (r) r.checked = true;
+      var fw = el.getAttribute('data-work'), sel = $('#f-work');
+      if (fw && sel && sel.querySelector('option[value="' + fw + '"]')) sel.value = fw;
     }
     if ((el = e.target.closest('[data-jump]'))) {
       e.preventDefault();
@@ -574,10 +762,11 @@
   var curView = null, marketY = 0;
   function route(fromLang) {
     var h = decodeURIComponent(location.hash.slice(1));
-    var view = null, anchor = null, wid = null;
+    var view = null, anchor = null, wid = null, cid = null;
     if (!h || h === 'home' || h === 'top') view = 'home';
     else if (VIEWS.indexOf(h) >= 0) view = h;
     else if (h.indexOf('work-') === 0) { view = 'work'; wid = h.slice(5); }
+    else if (h.indexOf('collection-') === 0) { view = 'collection'; cid = h.slice(11); }
     else if (ALIAS[h]) { view = ALIAS[h][0]; anchor = ALIAS[h][1] || null; }
     else { view = curView || 'home'; if (document.getElementById(h)) anchor = h; }
     if (pendingJump) { anchor = pendingJump; pendingJump = null; }
@@ -585,11 +774,13 @@
     var changed = view !== curView;
     $$('[data-view]').forEach(function (v) { v.hidden = v.getAttribute('data-view') !== view; });
     $$('.nav a[data-v]').forEach(function (a) {
-      var on = a.getAttribute('data-v') === view || (view === 'work' && a.getAttribute('data-v') === 'market');
+      var on = a.getAttribute('data-v') === view || ((view === 'work' || view === 'collections' || view === 'collection') && a.getAttribute('data-v') === 'market');
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    $$('[data-seg]').forEach(function (a) { if (a.getAttribute('data-seg') === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (view === 'market') renderWorks();
     if (view === 'work') renderDetail(wid);
+    else if (view === 'collection') renderCollection(cid);
     else document.title = VIEW_TITLE[view] ? t(VIEW_TITLE[view]) + ' | ' + t('brand') : t('doc.title');
     curView = view;
     if (view === 'home') startSlides(); else stopSlides();
@@ -598,7 +789,7 @@
     if (fromLang) return;
     if (anchor) {
       requestAnimationFrame(function () { requestAnimationFrame(function () { jumpTo(anchor); }); });
-    } else if (changed || view === 'work') {
+    } else if (changed || view === 'work' || view === 'collection') {
       if (view === 'market' && marketY) { var y = marketY; requestAnimationFrame(function () { scrollTo(0, y); }); }
       else scrollTo(0, 0);
       if (view !== 'home') { var m = $('#main'); try { m.focus({ preventScroll: true }); } catch (e) {} }
