@@ -14,16 +14,14 @@ window.RECRUIT = {
   // 비워 두거나 날짜가 지나면 "마감일 없이 받습니다"로 돌아가요.
   firstRound: "",
 
-  // 문의 주소 (화면에 보여요)
-  contactEmail: "cinebom.official@gmail.com",
+  // 포트폴리오용 예시 사이트. true면 문의와 지원서를 어디에도 보내지 않고 예시 안내만 보여 줍니다.
+  demo: true,
 
-  /*
-   * 지원서 접수 주소 — 구글 Apps Script 웹 앱 주소를 넣으세요.
-   * 지원서는 이 주소를 거쳐 cinebom.official@gmail.com 메일함으로 오고, 첨부 영상은 구글 드라이브에 저장됩니다.
-   * 만드는 방법: apps-script/설치 방법.md
-   *   예) "https://script.google.com/macros/s/AKfycb.../exec"
-   */
-  submitEndpoint: "https://script.google.com/macros/s/AKfycbzCtCYHEoyZBBnVYZlTh1AV7YkdBZNgTfxuuLBMK9Dp6a5Du2-ioVN1Ylnvg2htNrt8sw/exec",
+  // 문의 주소 (화면에 보여요). 예시 주소입니다.
+  contactEmail: "contact@example.com",
+
+  // 지원서 접수 주소. 예시 사이트라 비워 두었습니다 (지원서를 받지 않음).
+  submitEndpoint: "",
 
   // 첨부 파일 크기 한도 (MB). 구글 Apps Script가 한 번에 받을 수 있는 양 때문에 30MB를 넘기지 마세요.
   maxVideoMB: 30,

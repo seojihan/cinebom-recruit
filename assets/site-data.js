@@ -32,12 +32,12 @@ t: {
 /* 회사 정보 (회사 소개서 표 1-1) */
 info: [
   [['상호', 'Name', '商号', '名稱'], ['씨네봄 (CINEBOM)', 'Cinebom (씨네봄)', 'シネボム（CINEBOM）', 'Cinebom（씨네봄）']],
-  [['사업 형태', 'Business type', '事業形態', '組織型態'], ['개인사업자 · 2026년 12월 4일 개업, 12월 8일 사업자등록', 'Sole proprietorship · opened 4 December 2026, registered 8 December 2026', '個人事業者・2026年12月4日開業、12月8日事業者登録', '獨資事業・2026 年 12 月 4 日開業，12 月 8 日完成營業登記']],
+  [['사업 형태', 'Business type', '事業形態', '組織型態'], ['개인사업자 (포트폴리오용 예시 정보)', 'Sole proprietorship (sample information for a portfolio)', '個人事業者（ポートフォリオ用の例）', '獨資事業（作品集用範例資訊）']],
   [['업종', 'Industry', '業種', '業別'], ['영상물 제공 서비스업, 포털 및 기타 인터넷 정보 매개 서비스업', 'Online video services; portal and other internet information services', '映像配信サービス業、ポータル・その他インターネット情報仲介サービス業', '影音內容提供服務業、入口網站及其他網路資訊仲介服務業']],
   [['운영 서비스', 'Services', '運営サービス', '營運服務'], ['씨네봄 상영관 (웹, PC·모바일), 씨네봄 회사·판권 사이트', 'Cinebom Screen (web, desktop and mobile) and this company and rights site', 'シネボム上映館（Web、PC・モバイル）、シネボム会社・ライツサイト', 'Cinebom 影院（網頁、電腦・手機）、Cinebom 公司與版權網站']],
   [['서비스 단계', 'Stage', 'サービス段階', '服務階段'], ['서비스 개발 완료, 2기 정식 감독·평론가 모집 중 (선발 후 공개)', 'Service built; recruiting our second cohort of directors and critics (opens after selection)', 'サービス開発完了、第2期公式監督・批評家を募集中（選考後に公開）', '服務開發完成，正在招募第二期正式導演與影評人（選拔後上線）']],
   [['상표', 'Trademark', '商標', '商標'], ['문자상표 「씨네봄」 제41류 출원 준비 중', 'Word mark “씨네봄” in Class 41, filing in preparation', '文字商標「씨네봄」第41類 出願準備中', '文字商標「씨네봄」第 41 類 申請準備中']],
-  [['문의', 'Contact', 'お問い合わせ', '聯絡'], ['cinebom.official@gmail.com', 'cinebom.official@gmail.com', 'cinebom.official@gmail.com', 'cinebom.official@gmail.com']]
+  [['문의', 'Contact', 'お問い合わせ', '聯絡'], ['contact@example.com (예시)', 'contact@example.com (sample)', 'contact@example.com（例）', 'contact@example.com（範例）']]
 ],
 
 /* 핵심 가치 (표 1-2) */

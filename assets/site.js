@@ -8,7 +8,7 @@
   Object.keys(N.t).forEach(function (k) { T[k] = N.t[k]; });
   Object.keys(C.t).forEach(function (k) { T[k] = C.t[k]; });
 
-  var EMAIL = 'cinebom.official@gmail.com';
+  var EMAIL = 'contact@example.com'; // 포트폴리오용 예시 주소
   var LANGS = ['ko', 'en', 'ja', 'zh'];
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-Hant' };
   var VIEWS = ['home', 'company', 'business', 'market', 'collections', 'buyers', 'support'];

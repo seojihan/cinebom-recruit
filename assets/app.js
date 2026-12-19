@@ -314,6 +314,17 @@
       setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (x) {} }, 350);
       return;
     }
+    if (C.demo) {
+      // 예시 사이트: 아무 데도 보내지 않고, 접수 완료 화면만 예시로 보여 준다
+      btn.disabled = true;
+      btn.textContent = "보내는 중…";
+      setTimeout(function () {
+        try { localStorage.removeItem(KEY); localStorage.removeItem("cinepick-draft-" + kind); } catch (x) {}
+        try { sessionStorage.setItem("cinebom-receipt", JSON.stringify({ no: receiptNo(), kind: kind, name: form.elements.name_real.value.trim(), demo: true })); } catch (x) {}
+        location.href = "thanks.html?k=" + kind + "&demo=1";
+      }, 700);
+      return;
+    }
     if (!C.submitEndpoint) {
       if (errBox) errBox.textContent = "지금은 접수 준비 중이에요. 잠시 뒤 다시 시도해 주세요. 쓴 내용은 이 브라우저에 남아 있어요.";
       return;

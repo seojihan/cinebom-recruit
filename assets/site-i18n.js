@@ -208,7 +208,7 @@ window.CB_T = {
   'c.msg': ['내용', 'Message', 'お問い合わせ内容', '洽詢內容'],
   'c.req': ['필수', 'required', '必須', '必填'],
   'c.submit': ['메일 쓰기', 'Write the email', 'メールを作成', '撰寫郵件'],
-  'c.note': ['이 사이트는 입력한 내용을 저장하지 않습니다. 버튼을 누르면 메일 창이 열리고, 메일 앱이나 Gmail로 바로 보낼 수 있습니다.', 'This site stores nothing. The button opens an email you can send from your mail app or Gmail.', 'このサイトは入力内容を保存しません。ボタンを押すとメール画面が開き、メールアプリやGmailからそのまま送信できます。', '本網站不會儲存您輸入的內容。按下按鈕後會開啟郵件視窗，可直接透過郵件 App 或 Gmail 寄出。'],
+  'c.note': ['포트폴리오용 예시 사이트입니다. 입력한 내용은 저장하지 않으며, 메일 창까지만 열리고 실제로 보내지지는 않습니다.', 'This is a sample site for a portfolio. Nothing you type is stored, and the email window is only a preview: nothing is sent.', 'ポートフォリオ用のサンプルサイトです。入力内容は保存されず、メール画面は表示のみで実際には送信されません。', '這是作品集用的範例網站。輸入的內容不會儲存，郵件視窗僅供展示，實際上不會寄出。'],
   'c.errname': ['이름을 적어 주세요.', 'Please add your name.', 'お名前をご入力ください。', '請填寫姓名。'],
   'c.erremail': ['올바른 이메일을 적어 주세요.', 'Please add a valid email.', '正しいメールアドレスをご入力ください。', '請填寫有效的電子郵件。'],
   'c.errmsg': ['내용을 적어 주세요.', 'Please add a message.', 'お問い合わせ内容をご入力ください。', '請填寫洽詢內容。'],
@@ -230,7 +230,7 @@ window.CB_T = {
   'm.copy': ['내용 복사', 'Copy text', '内容をコピー', '複製內容'],
   'm.copied': ['복사했습니다. 메일에 붙여 넣어 위 주소로 보내 주세요.', 'Copied. Paste it into an email to the address above.', 'コピーしました。メールに貼り付けて上記アドレスへお送りください。', '已複製，請貼到郵件中寄至上方地址。'],
   'm.copyfail': ['복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.', 'Couldn’t copy. Please select the text and copy it.', 'コピーできませんでした。内容を選択してコピーしてください。', '無法複製，請手動選取內容後複製。'],
-  'm.hint': ['메일 앱이 열리지 않으면 Gmail로 보내거나, 내용을 복사해 위 주소로 보내 주세요.', 'If your mail app doesn’t open, use Gmail or copy the text to the address above.', 'メールアプリが開かない場合は、Gmailで送るか、内容をコピーして上記アドレスへお送りください。', '若郵件 App 未開啟，請改用 Gmail，或複製內容寄至上方地址。'],
+  'm.hint': ['포트폴리오용 예시 사이트라 실제 메일은 보내지지 않아요. 아래 버튼은 어떻게 동작하는지 보여 주는 예시입니다.', 'This is a sample site, so no email is actually sent. The buttons below only show how it would work.', 'サンプルサイトのため、実際のメールは送信されません。下のボタンは動作の例です。', '這是範例網站，不會真的寄出郵件。下方按鈕僅示範運作方式。'],
   'm.subj': ['[씨네봄 문의]', '[Cinebom inquiry]', '[Cinebomお問い合わせ]', '[Cinebom 洽詢]'],
   'm.general': ['일반 문의', 'General inquiry', '一般のお問い合わせ', '一般洽詢'],
   'm.hello': ['안녕하세요, 씨네봄에 문의드립니다.', 'Hello Cinebom team,', 'シネボムご担当者様', 'Cinebom 您好：'],
@@ -254,5 +254,6 @@ window.CB_T = {
   'ft.b.mail': ['이메일', 'Email', 'メール', '電子郵件'],
   'ft.b.host': ['호스팅 제공자', 'Hosting provider', 'ホスティング提供者', '主機服務提供者'],
   'ft.b.pm': ['개인정보 보호책임자', 'Privacy officer', '個人情報保護責任者', '個人資料保護負責人'],
+  'demo.foot': ['포트폴리오용 예시 사이트입니다. 위 사업자 정보와 연락처는 모두 예시이며, 문의와 지원서는 어디에도 전송되지 않습니다.', 'This is a sample site for a portfolio. The business details and contacts above are examples, and no inquiry or application is sent anywhere.', 'ポートフォリオ用のサンプルサイトです。上記の事業者情報と連絡先はすべて例で、お問い合わせや応募はどこにも送信されません。', '這是作品集用的範例網站。以上營業資訊與聯絡方式皆為範例，任何詢問或申請都不會送出。'],
   'ft.privacy': ['지원자 개인정보 처리방침', 'Applicant privacy policy (Korean)', '応募者の個人情報の取扱い（韓国語）', '應徵者個人資料處理方針（韓文）']
 };
